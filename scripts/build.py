@@ -27,7 +27,7 @@ def kan(t):
 
 
 def number(ep, ups):
-    """話数の表記をすべて数字だけにする。「第6-1話」→6-1、「第十五話」→15、読切→1、最終話→完結、不明→更新の回数"""
+    """話数の表記をすべて数字だけにする。「第6-1話」→6-1、「第十五話」→15、読切→1、最終話→完結、不明→更新の回数に「回」を付ける"""
     if m := re.search(r'(\d+)([-.]\d+)?', ep):
         return str(int(m[1])) + (m[2] or '')
     if m := re.search(r'第([一二三四五六七八九十百]+)', ep):
@@ -38,7 +38,7 @@ def number(ep, ups):
         return '1'
     if ep.startswith('プロローグ'):
         return '0'
-    return f'{ups}+' if ups >= 15 else str(ups)
+    return f'{ups}回' + ('+' if ups >= 15 else '')
 
 
 def main():

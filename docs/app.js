@@ -53,12 +53,12 @@ function row(w){
  t.title=`${w.t}（${w.s}）\n${w.a}\n${w.b} 開始・${w.l} 更新${w.g.length?'\n'+w.g.join('・'):''}`;
  ln.append(t);sb.append(ln);
  const a=el('span','au');a.append(el('span','',w.a));a.title=w.a;
- const e=link('ep',w.v,''),k=/^(\d+)(.*)$/.exec(w.e);
- if(k)e.append(el('span','es','♯'),el('span','en',k[1]),el('span','ex',k[2]==='+'?'+':''));else e.append(w.e);
- e.title=`最新話 ${k?'♯':''}${w.e} を開く（${w.l} 更新）`;
+ const e=link('ep',w.v,''),k=/^(\d+)([-.]\d+)?(回)?(\+)?$/.exec(w.e);
+ e.append(k?k[1]+(k[3]||'話'):w.e);if(k&&k[4])e.append(el('span','ex','+'));
+ e.title=`最新話を開く（${k&&!k[3]?`${k[1]}${k[2]||''}話`:w.e}・${w.l} 更新）`;
  const n=el('span','st p'+[50,150,300,500].filter(x=>w.n>=x).length,w.n),c=document.createElement('span');n.title='マイリストに入れている人の数';c.append(i);
  const u=el('span','up',ago(w.l)),g=el('span','bg',md(w.b));u.title=`${w.l} 更新`;g.title=`${w.b} 開始`;
- li.append(c,sb,a,u,g,e,n);return li}
+ li.append(c,sb,a,e,u,g,n);return li}
 // PC：作者を題名と同じ行数まで折り返す（題名が1行なら1行のまま）
 function fit(){
  const R=[...document.querySelectorAll('.ur')].map(r=>[r.querySelector('.au'),Math.round(r.querySelector('.un').getBoundingClientRect().height/18)]);
