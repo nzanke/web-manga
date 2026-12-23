@@ -7,12 +7,12 @@ const CO=[["講談社",["コミックDAYS","マガポケ","ヤンマガWeb"]],["
  // 一覧に出す5文字以内の略称（ここに無いサイトは名前のまま。長ければ「コミック」などを除いた頭5文字）
  AB={"コミックDAYS":"デイズ","pixivコミック":"ピクシブ","ニコニコ漫画":"ニコニコ","少年ジャンプ+":"ジャンプ+","アルファポリス":"アルファ","ガンガンONLINE":"ガンガン","ヤンマガWeb":"ヤンマガ","COMIC Y-OURS":"ユアーズ","きら星ポータル":"きら星","チャンピオンクロス":"ﾁｬﾝﾋﾟｵﾝ","コミックノヴァ":"ノヴァ","webアクション":"アクション","サンデーうぇぶり":"サンデー","がうがうモンスター":"がうがう","くらげバンチ":"バンチ","ヤンチャンWeb":"ヤンチャン","マンガボックス":"ボックス","ヤンジャン+":"ヤンジャ+","コミックエッセイ劇場":"エッセイ","コミックエッセイルーム":"クレア","コミックグロウル":"グロウル","となりのヤングジャンプ":"ヤンジャン","ヤングアニマルWeb":"アニマル","コミックガルド":"ガルド","ゼロサムオンライン":"ゼロサム","MAGCOMI":"マグコミ","花とゆめ+":"花ゆめ+","ビビビコミック":"ビビビ","COMIC ROOM BASE":"ルーム","COMICリュウライブ":"リュウ","ゼノン編集部":"ゼノン","マンガゼグラ":"ゼグラ","コロコロオンライン":"コロコロ","コミック アース・スター":"アース","マンガよもんが":"よもんが","MANGABU!":"マンガブ","コミックPASH! neo":"パッシュ","COMIC FUZ":"ファズ","comicグラスト":"グラスト","ファイアCROSS":"ファイア","フラコミlike!":"フラコミ","マンガBANGコミックス":"バン","ベリーズカフェ":"ベリーズ","comicブースト":"ブースト","まんがタイムSquare":"まんタイ","COMICリュエル":"リュエル","HERO'S Web":"ヒーローズ","マンガSPA!":"スパ","COMIC OGYAAA!!":"オギャー","やわらかスピリッツ":"やわスピ","ゼウスコミックス":"ゼウス","COMIC熱帯":"熱帯","COMIC ポルタ":"ポルタ","ぴあコミック":"ぴあ","コミックノーラ":"ノーラ","OUR FEEL":"アワフィル","FEEL web":"フィール","MAGKAN":"マグカン","トーチweb":"トーチ","コミックボーダー":"ボーダー","コミックポルカ":"ポルカ","コミックトレイル":"トレイル","マンガPark":"パーク","Seasons":"シーズンズ","Letter":"レター","ゴラクエッグ":"ゴラク","パイコミックス":"パイ","BUNCOMI":"ブンコミ","Souffle":"スフレ","てれびくんヒーローコミックス":"てれびくん","noicomi":"ノイコミ","日刊月チャン":"月チャン","SHURO":"シュロ"},
  ab=s=>AB[s]||(s.length<=5?s:(s.replace(/^(コミック|マンガ|まんが|comic|manga)\s*|(コミックス?|web|オンライン)$/gi,'')||s).slice(0,5));
-const $=s=>document.getElementById(s),STEP=200,SORT={n:'人気順',h:'はてブ順',b:'始まりが新しい順',l:'更新が新しい順'};
+const $=s=>document.getElementById(s),STEP=200,SORT={n:'人気順',h:'はてブ順',b:'始まりが新しい順',l:'更新が新しい順',e:'話数が多い順'},ASC={n:'人気が低い順',h:'はてブが少ない順',b:'始まりが古い順',l:'更新が古い順',e:'話数が少ない順'};
 const D=await(await fetch('data.json',{cache:'no-cache'})).json();
-const S={q:D.seasons[0][0],sort:'n',find:'',max:STEP,sel:new Set()};
+const S={q:D.seasons[0][0],sort:'n',asc:false,find:'',max:STEP,sel:new Set()};
 const H=new URLSearchParams(location.hash.slice(1));
 if(H.get('q')==='all'||D.seasons.some(s=>s[0]===H.get('q')))S.q=H.get('q');
-if(SORT[H.get('sort')])S.sort=H.get('sort');
+if(SORT[H.get('sort')])S.sort=H.get('sort');S.asc=H.get('asc')==='1';
 if(H.get('site'))H.get('site').split('|').forEach(s=>S.sel.add(s));
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const btn=(x,on,f,c)=>{const b=el('button',c,x);b.type='button';if(on)b.classList.add('on');b.onclick=f;return b};
@@ -31,7 +31,7 @@ function head(){
  $('seg').replaceChildren(...[...D.seasons,['all','すべて']].map(([q,n])=>{const b=btn(n,q===S.q,()=>go({q}));b.setAttribute('aria-pressed',q===S.q);b.append(el('span','n',inQ(q).length.toLocaleString()));return b}));
  const c={};inQ(S.q).forEach(w=>c[w.s]=(c[w.s]||0)+1);S.sel.forEach(s=>c[s]=c[s]||0);
  const p=el('div','ph'),g=el('div','segc'),x=el('section'),h=el('h3','','掲載サイト');
- Object.entries(SORT).forEach(([s,n])=>g.append(btn(n,s===S.sort,()=>go({sort:s}))));
+ Object.entries(SORT).forEach(([s,n])=>g.append(btn(n,s===S.sort&&!S.asc,()=>go({sort:s,asc:false}))));
  p.append(el('b','','並び順'),g);
  const R=Object.keys(c).sort((a,b)=>c[b]-c[a]||a.localeCompare(b,'ja')),done=new Set();
  const g2=el('div','cos'),TG=[],line=(co,L,wide)=>{if(L.length>1&&L.every(s=>S.sel.has(s)))TG.push([co,L]);const r=el('div','co'+(wide?' wide':'')),k=el('div','chips'),lb=el('label','cn0'),cb=el('input'),on=L.filter(s=>S.sel.has(s)).length;
@@ -45,9 +45,9 @@ function head(){
  const ap=R.filter(s=>APP.includes(s)),ot=R.filter(s=>!done.has(s)&&!APP.includes(s));
  if(ap.length)line('アプリ系',ap,true);if(ot.length)line('その他',ot,true);x.append(h,g2);
  const y=$('sitepanel').scrollTop;$('sitepanel').replaceChildren(p,x);$('sitepanel').scrollTop=y;
- const n=S.sel.size+(S.sort!=='n');
+ const so=S.sort!=='n'||S.asc,n=S.sel.size+so;
  $('sitelbl').textContent=n||'';$('sitebtn').classList.toggle('on',n>0);$('siterow').hidden=!n;
- $('siterow').replaceChildren(...(S.sort!=='n'?[btn(SORT[S.sort]+' ×',0,()=>go({sort:'n'}))]:[]),...TG.map(([co,L])=>btn(co+' ×',0,()=>{L.forEach(s=>S.sel.delete(s));go({})})),...[...S.sel].filter(s=>!TG.some(t=>t[1].includes(s))).map(s=>btn(s+' ×',0,()=>tog(s))),btn('すべて外す',0,()=>{S.sel.clear();go({sort:'n'})}));
+ $('siterow').replaceChildren(...(so?[btn((S.asc?ASC:SORT)[S.sort]+' ×',0,()=>go({sort:'n',asc:false}))]:[]),...TG.map(([co,L])=>btn(co+' ×',0,()=>{L.forEach(s=>S.sel.delete(s));go({})})),...[...S.sel].filter(s=>!TG.some(t=>t[1].includes(s))).map(s=>btn(s+' ×',0,()=>tog(s))),btn('すべて外す',0,()=>{S.sel.clear();go({sort:'n',asc:false})}));
 }
 function row(w){
  const li=el('li','ur');
@@ -74,11 +74,14 @@ function draw(){
  head();
  const all=inQ(S.q),f=nk(S.find).split(/\s+/).filter(Boolean);
  const M=all.filter(w=>(!S.sel.size||S.sel.has(w.s)||w.o.some(o=>S.sel.has(o[0])))&&f.every(x=>w.k.includes(x)));
- const L=M;
- if(S.sort!=='n')L.sort((a,b)=>S.sort==='h'?(b.h??-1)-(a.h??-1)||b.n-a.n:b[S.sort].localeCompare(a[S.sort])||b.n-a.n);
+ const L=[...M];
+ // 値のないもの（話数が「完結」、はてブ未集計）は、どちら向きでも最後に置く
+ const V={n:w=>w.n,h:w=>w.h,b:w=>w.b,l:w=>w.l,e:w=>{const m=/^(\d+)(?:[-.](\d+))?.*?(\+)?$/.exec(w.e);return m?+m[1]+(m[2]?+m[2]/100:0)+(m[3]?.5:0):null}}[S.sort],dir=S.asc?1:-1;
+ L.sort((a,b)=>{const x=V(a),y=V(b);return x==null||y==null?(x==null)-(y==null)||b.n-a.n:x<y?-dir:x>y?dir:b.n-a.n});
  $('count').textContent=(L.length<all.length?L.length.toLocaleString()+' / ':'')+all.length.toLocaleString()+'作品';
- document.body.classList.toggle('byh',S.sort==='h');$('list').replaceChildren(...L.slice(0,S.max).map(row));$('more').hidden=L.length<=S.max;fit();
- const u=new URLSearchParams({q:S.q});if(S.sort!=='n')u.set('sort',S.sort);if(S.sel.size)u.set('site',[...S.sel].join('|'));history.replaceState(null,'','#'+u)}
+ document.body.classList.toggle('byh',S.sort==='h');document.querySelectorAll('.hs').forEach(x=>{const on=x.dataset.k===S.sort;x.classList.toggle('on',on);x.classList.toggle('asc',on&&S.asc);x.title=(on&&!S.asc?ASC:SORT)[x.dataset.k]+'にする'});$('list').replaceChildren(...L.slice(0,S.max).map(row));$('more').hidden=L.length<=S.max;fit();
+ const u=new URLSearchParams({q:S.q});if(S.sort!=='n')u.set('sort',S.sort);if(S.asc)u.set('asc','1');if(S.sel.size)u.set('site',[...S.sel].join('|'));history.replaceState(null,'','#'+u)}
+document.querySelectorAll('.hs').forEach(x=>x.onclick=()=>go({sort:x.dataset.k,asc:x.dataset.k===S.sort&&!S.asc}));
 $('q').oninput=e=>go({find:e.target.value});
 $('sitebtn').onclick=()=>{const o=$('sitepanel').hidden;$('sitepanel').hidden=!o;$('sitebtn').setAttribute('aria-expanded',o)};
 $('more').onclick=()=>{S.max+=STEP;draw()};

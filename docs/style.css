@@ -197,3 +197,12 @@ a.ep:hover{color:var(--accent)}
 .ur .hb.z{color:var(--muted)}
 /* スマホ：ふだんは人気だけ。はてブ順のときは人気の代わりにはてブを出す */
 @media (max-width:600px){.hb,.byh .st{display:none}.byh .hb{display:block}.uh .hb{letter-spacing:-.5px}}
+/* 見出しを押して並び替え：印は文字の下に置き、列の幅を使わない */
+.uh .hs{position:relative;margin:0;border:0;border-left:1px solid var(--line);border-radius:0;background:none;cursor:pointer;font-family:inherit;padding-top:1px;padding-bottom:6px;line-height:17px}
+.uh>*{align-content:center}
+.uh .hs::after{content:"";position:absolute;left:50%;bottom:3px;margin-left:-3px;border:3px solid transparent;border-top-color:currentColor;border-bottom:0;opacity:.35}
+.uh .hs:hover::after{opacity:.8}
+.uh .hs.on{font-weight:700}
+.uh .hs.on::after{opacity:1}
+.uh .hs.asc::after{border:3px solid transparent;border-bottom-color:currentColor;border-top:0}
+@media (max-width:600px){.sitepanel .segc{flex-wrap:wrap}}
