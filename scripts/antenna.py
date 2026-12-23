@@ -4,7 +4,7 @@ import datetime as dt, html, re, time, unicodedata, urllib.error, urllib.request
 BASE = 'https://webcomics.jp'
 JST = dt.timezone(dt.timedelta(hours=9))
 UA = 'Mozilla/5.0 (compatible; web-manga-list; +https://github.com/nzanke/web-manga)'
-WAIT = 2.0
+WAIT = 1.5
 _last = {}
 
 

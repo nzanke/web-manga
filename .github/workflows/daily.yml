@@ -1,0 +1,23 @@
+name: 毎日の取得
+on:
+  schedule:
+    - cron: '23 17 * * *'   # 日本時間 2:23 … 人気と話数
+    - cron: '43 4 * * *'    # 日本時間 13:43 … 話数だけ
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: daily}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python scripts/collect.py ${{ github.event.schedule == '43 4 * * *' && 'details' || 'all' }}
+      - run: python scripts/build.py
+      - run: |
+          git config user.name nzanke; git config user.email nzanke@users.noreply.github.com
+          git add data docs
+          git diff --cached --quiet || git commit -m "毎日の取得 $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M')"
+          git pull --rebase -X theirs && git push

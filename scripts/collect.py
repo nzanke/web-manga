@@ -26,6 +26,7 @@ def load(n, default):
 def save(n, v):
     os.makedirs(D, exist_ok=True)
     p = os.path.join(D, n)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p + '.tmp', 'w', encoding='utf-8') as f:
         json.dump(v, f, ensure_ascii=False, indent=0, separators=(',', ':'), sort_keys=True)
     os.replace(p + '.tmp', p)
@@ -76,8 +77,6 @@ def stars(limit=None):
         first[k] = min(first.get(k, 10**9), e['no'])
     save('first_seen.json', first)
     works, floor = load('works.json', {}), conf.get('floor', 0)
-    for w in works.values():
-        w['star_old'] = w.get('star', 0)
     for n, e in got.items():
         if n < floor:
             continue
@@ -86,6 +85,7 @@ def stars(limit=None):
         w.setdefault('title', e['title'])
         w['seen'] = now.date().isoformat()
     save('works.json', works)
+    save(f'stars/{now:%Y-%m-%d}.json', {n: w['star'] for n, w in works.items() if w.get('seen') == now.date().isoformat()})
     print('ページ', pages, '作品', len(got), '対象', len(works), flush=True)
 
 
@@ -103,8 +103,10 @@ def updated_since(since):
 def details(limit=None):
     now = dt.datetime.now(JST)
     works, st = load('works.json', {}), load('state.json', {})
-    fresh = updated_since(st['details'] - 7200) if st.get('details') else set()
-    todo = [n for n, w in works.items() if 'ups' not in w or int(n) in fresh]
+    fresh = updated_since(st['details'] - 7200) if st.get('details') and not limit else set()
+    first, floor = load('first_seen.json', {}), load('config.json', {}).get('floor', 0)
+    todo = [n for n, w in works.items() if ('ups' not in w or int(n) in fresh)
+            and first.get(key(w['title']), floor) >= floor]      # 以前に別サイトで始まっていた作品は見ない
     todo.sort(key=lambda n: -works[n]['star'])
     if limit:
         todo = todo[:limit]
@@ -132,7 +134,7 @@ def details(limit=None):
         if i % 50 == 0:
             save('works.json', works); print(i, '/', len(todo), flush=True)
     save('works.json', works)
-    if not limit:
+    if not limit or 'details' not in st:      # 次回は、ここより後に更新された作品を見直す
         st['details'] = int(now.timestamp()); save('state.json', st)
     print('作品ページ', len(todo), '話数が読めた/読めない', ok, flush=True)
 

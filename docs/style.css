@@ -1,0 +1,31 @@
+:root{--bg:#fff;--fg:#1c1c1c;--sub:#5c5c5c;--line:#d9d9d9;--link:#0b4f9e;--on:#1c1c1c;--onfg:#fff;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#161616;--fg:#ececec;--sub:#a9a9a9;--line:#383838;--link:#8fbdf5;--on:#ececec;--onfg:#161616}}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:860px;padding:16px;background:var(--bg);color:var(--fg);font:16px/1.55 "BIZ UDPGothic",sans-serif}
+.num,select,input{font-family:"BIZ UDGothic","BIZ UDPGothic",sans-serif}
+h1{font-size:20px;margin:0 0 12px}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);min-height:44px;padding:0 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--on);color:var(--onfg);border-color:var(--on)}
+.tools{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px;margin-top:12px}
+label{font-size:13px;color:var(--sub);min-width:0}
+select,input{display:block;width:100%;height:44px;margin-top:2px;padding:0 8px;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:0}
+:focus-visible{outline:2px solid var(--link);outline-offset:1px}
+#count{margin:12px 0 4px;font-size:14px;color:var(--sub)}
+ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+li{display:grid;grid-template-columns:38px minmax(0,1fr) 112px 56px;gap:0 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.rank{color:var(--sub);text-align:right}
+.t{font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.m,.d{font-size:13px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.e{text-align:right;overflow-wrap:anywhere}.e a{display:block}
+.n{text-align:right;font-weight:700}
+#more{display:block;width:100%;margin:16px 0}
+footer{margin-top:28px;font-size:13px;color:var(--sub)}footer p{margin:4px 0}
+@media(max-width:560px){
+body{padding:12px}
+.tools{grid-template-columns:1fr 1fr}.find{grid-column:1/-1}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}nav button{padding:0 2px;font-size:14px}
+li{grid-template-columns:26px minmax(0,1fr) 82px 38px;gap:0 8px}
+.t{font-size:15px}.rank{font-size:13px}.e{font-size:14px}
+}

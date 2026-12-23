@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Web漫画 新連載一覧</title>
+<meta name="description" content="Web漫画の新連載を、始まった時期ごとに人気順で一覧にしたページ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=BIZ+UDPGothic:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css?v=202612231406">
+</head>
+<body>
+<header>
+<h1>Web漫画 新連載一覧</h1>
+<nav id="seasons" aria-label="始まった時期"></nav>
+<div class="tools">
+<label>並び順<select id="sort"><option value="n">人気順</option><option value="b">始まりが新しい順</option><option value="l">更新が新しい順</option></select></label>
+<label>掲載サイト<select id="site"></select></label>
+<label class="find">検索<input id="q" type="search" placeholder="題名・作者・タグ"></label>
+</div>
+<p id="count" aria-live="polite"></p>
+</header>
+<main>
+<ol id="list"></ol>
+<button id="more" type="button" hidden>続きを表示</button>
+</main>
+<footer>
+<p>人気は、Web漫画アンテナで作品をマイリストに入れている人の数です（1週間以内に訪れた利用者が対象。3人以上の作品を掲載）。</p>
+<p>始まりは、Web漫画アンテナに登録された日か、更新履歴で最も古い日です。別のサイトで先に連載していた作品は除いています。</p>
+<p>話数がわからない作品は、確認できた更新の回数を出しています。</p>
+<p>出典：<a href="https://webcomics.jp/">Web漫画アンテナ</a>　<span id="at"></span></p>
+</footer>
+<script src="app.js?v=202612231406"></script>
+</body>
+</html>
