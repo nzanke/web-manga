@@ -205,7 +205,7 @@ a.ep:hover{color:var(--accent)}
 @media (max-width:600px){.sitepanel .segc{flex-wrap:wrap}}
 /* 列のオンオフ */
 .x-au .au,.x-ep .ep,.x-up .up,.x-bg .bg,.x-st .st,.x-hb .hb,.x-vn .vn,.x-bk .bk,.x-rt .rt{display:none}
-.ur a.bk,.ur a.rt{text-decoration:none}.ur a.bk:hover,.ur a.rt:hover{color:var(--accent)}
+.ur a.vn,.ur a.bk,.ur a.rt{text-decoration:none}.ur a.vn:hover,.ur a.bk:hover,.ur a.rt:hover{color:var(--accent)}
 .ur .bk.z,.ur .rt.z{color:var(--muted)}
 .uh .hb,.uh .bk{letter-spacing:-.5px}
 .colp{display:flex;flex-wrap:wrap;gap:2px 12px}

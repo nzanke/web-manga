@@ -73,10 +73,10 @@ function row(w){
  c.append(i,sp);
  const u=el('span','up',ago(w.l)),g=el('span','bg',md(w.b));u.title=`${w.l} 更新`;g.title=`${w.b} 開始`;
  const hb=el('span','hb'+(w.h?'':' z'),w.h??'');hb.title=w.h==null?'集計前':'はてなブックマークの合計（作品ページと各話）';
- const K=w.m,vl=K&&K[2]?`${K[2]}巻`:'単行本',num=(c,u,v)=>{const x=K?link(c+(v?'':' z'),u,v):el('span',c);return x},
+ const K=w.m,vl=K&&K[2]?`${K[2]}巻`:'単行本',num=(c,u,v)=>{const x=K&&v!=null?link(c+(v?'':' z'),u,v):el('span',c);return x},
   bk=num('bk',K&&K[3]?'https://www.amazon.co.jp/dp/'+K[3]:'',K&&K[0]),rt=num('rt',K&&K[4]?'https://bookmeter.com/books/'+K[4]:'',K&&K[1]);
  if(K){bk.title=`Amazonのレビュー数（${vl}）`;rt.title=`読書メーターの登録数（${vl}）`}
- const vn=el('span','vn',K&&K[5]?K[5]+'巻':'');if(K&&K[5])vn.title=`単行本は${K[5]}巻まで発売`;
+ const vn=K&&K[5]&&K[0]==null&&K[3]?link('vn','https://www.amazon.co.jp/dp/'+K[3],K[5]+'巻'):el('span','vn',K&&K[5]?K[5]+'巻':'');if(K&&K[5])vn.title=`単行本は${K[5]}巻まで発売`;
  li.append(c,sb,a,e,u,g,n,hb,vn,bk,rt);return li}
 // PC：作者を題名と同じ行数まで折り返す（題名が1行なら1行のまま）
 function fit(){

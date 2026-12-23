@@ -43,6 +43,26 @@ def vol(b):
     return int(m[0]) if m else {'上': 1, '中': 2, '下': 2}.get(s[:1], 0)
 
 
+# 題名の末尾にある副題・続編の番号
+TAIL = re.compile(r'(?:\s*(?:第?[2-9二三四五]\s*(?:期|部|章)?|season\s*\d+|シーズン\s*\d+|続編|新章|II|III|\s*[~～〜\-－].{0,30}[~～〜\-－]))$', re.I)
+
+
+def by_base(w, ix):
+    """副題や番号を外した題名がぴったり同じ本。短い題名は取り違えやすいので、作者の一致か十分な長さを求める"""
+    t = re.sub(r'[（(][^）)]*[)）]$', '', w['title']).strip()
+    u = TAIL.sub('', t).strip()
+    c = ix.get(norm(u)) if u != t else None
+    if not c or re.search('外伝|スピンオフ|番外', t):
+        return None
+    m = [b for b in c if same(w.get('author'), b['a'])]
+    n = re.search(r'(\d+)$', unicodedata.normalize('NFKC', t))
+    if m and n:                                  # 「夜逃げ屋日記6」のように番号が巻数と同じもの
+        return [b for b in m if vol(b) == int(n[1])] or None
+    if max(map(vol, c)) > 3:                     # 巻数の多い本編と、副題つきの別作品の取り違えを防ぐ
+        return None
+    return m or (c if len(norm(u)) >= 10 else None)
+
+
 def main():
     now, books = dt.datetime.now(JST), []
     y, m = 2026, 1
@@ -74,11 +94,18 @@ def main():
                     if s is True or s and max(map(vol, c)) <= 3:      # 空白だけの区切りは、本編と外伝の取り違えが起きるので新しい作品に限る
                         hit, h = c, '副題違い'
                         break
+        if not hit:
+            hit, h = by_base(w, ix), '副題・番号を外して一致'
         if hit:
             b = max(hit, key=lambda b: ((b.get('ac') or 0) + (b.get('br') or 0), vol(b)))
             rel = [vol(x) for x in hit if (x.get('d') or '') <= now.date().isoformat()]      # 発売済みの巻だけ
             out[no] = {'n': max(max(rel), 1) if rel else 0, 't': b['t'], 'v': b.get('vs') or '', 'ac': b.get('ac') or 0, 'ar': b.get('ar'), 'br': b.get('br') or 0, 'asin': b.get('asin') or '', 'bid': b.get('bid') or ''}
             how[h] += 1
+    # 元のデータに無い本（ISBNの無い個人出版など）は books_manual.json に手で書く：{"題名": {"n": 巻数, "asin": …}}
+    man = load('books_manual.json', {})
+    for no, w in load('works.json', {}).items():
+        if w['title'] in man:
+            out[no] = {'t': '', 'v': '', 'ac': None, 'ar': None, 'br': None, 'asin': '', 'bid': '', **man[w['title']]}
     save('books.json', out)
     print('本', len(books), '一致', len(out), dict(how))
 
