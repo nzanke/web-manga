@@ -59,7 +59,10 @@ function row(w){
  const e=link('ep',w.v,''),k=/^(\d+)([-.]\d+)?(回)?(\+)?$/.exec(w.e);
  e.append(k?k[1]+(k[3]||'話'):w.e);if(k&&k[4])e.append(el('span','ex','+'));
  e.title=`最新話を開く（${k&&!k[3]?`${k[1]}${k[2]||''}話`:w.e}・${w.l} 更新）`;
- const n=el('span','st p'+[50,150,300,500].filter(x=>w.n>=x).length,w.n),c=document.createElement('span');n.title='マイリストに入れている人の数';c.className='sn';c.title=i.title;c.append(i,el('span','',ab(w.s).replace(/[!-~]/g,x=>String.fromCharCode(x.charCodeAt(0)+0xFEE0))));
+ const n=el('span','st p'+[50,150,300,500].filter(x=>w.n>=x).length,w.n),c=document.createElement('span');n.title='マイリストに入れている人の数';c.className='sn';c.title=i.title;const nm=ab(w.s).replace(/[!-~]/g,x=>String.fromCharCode(x.charCodeAt(0)+0xFEE0)),sp=el('span');
+ // 6文字の名前だけ、小さい「ャュョ」の前後の余白を詰める
+ if(nm.length>5)nm.split(/(.[ャュョッ])/).forEach(x=>{if(/.[ャュョッ]/.test(x))sp.append(el('span','sk',x[0]),el('span','sk2',x[1]));else if(x)sp.append(x)});else sp.textContent=nm;
+ c.append(i,sp);
  const u=el('span','up',ago(w.l)),g=el('span','bg',md(w.b));u.title=`${w.l} 更新`;g.title=`${w.b} 開始`;
  li.append(c,sb,a,e,u,g,n);return li}
 // PC：作者を題名と同じ行数まで折り返す（題名が1行なら1行のまま）
