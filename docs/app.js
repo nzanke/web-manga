@@ -1,4 +1,6 @@
 (async()=>{
+// 運営会社ごとの掲載サイト（2つ以上ある会社だけ。ほかは「その他」）
+const CO=[["講談社",["コミックDAYS","マガポケ","ヤンマガWeb"]],["集英社",["少年ジャンプ+","となりのヤングジャンプ","ヤンジャン+","リマコミ+"]],["小学館",["ビッコミ","サンデーうぇぶり","マンガワン","裏サンデー","コロコロオンライン","フラコミlike!","やわらかスピリッツ","てれびくんヒーローコミックス"]],["KADOKAWA",["カドコミ","コミックエッセイ劇場"]],["秋田書店",["チャンピオンクロス","ヤンチャンWeb","Souffle","日刊月チャン"]],["白泉社",["ヤングアニマルWeb","花とゆめ+","マンガPark"]],["双葉社",["webアクション","がうがうモンスター"]],["芳文社",["COMIC FUZ","まんがタイムSquare","コミックトレイル"]],["一迅社",["一迅プラス","ゼロサムオンライン"]],["アルファポリス",["アルファポリス","ゼウスコミックス"]],["一二三書房",["コミックノヴァ","コミックポルカ"]],["スターツ出版",["comicグラスト","ベリーズカフェ","マンガゼグラ","noicomi"]],["マッグガーデン",["MAGCOMI","MAGKAN"]],["リイド社",["トーチweb","コミックボーダー","マンガルト"]],["文藝春秋",["BUNCOMI","Seasons","コミックエッセイルーム"]],["Gakken",["コミックノーラ","ガッコミ"]]];
 const $=s=>document.getElementById(s),STEP=200,SORT={n:'人気順',b:'始まりが新しい順',l:'更新が新しい順'};
 const D=await(await fetch('data.json',{cache:'no-cache'})).json();
 const S={q:D.seasons[0][0],sort:'n',find:'',max:STEP,sel:new Set()};
@@ -21,11 +23,15 @@ const tog=s=>{S.sel.has(s)?S.sel.delete(s):S.sel.add(s);go({})};
 function head(){
  $('seg').replaceChildren(...[...D.seasons,['all','すべて']].map(([q,n])=>{const b=btn(n,q===S.q,()=>go({q}));b.setAttribute('aria-pressed',q===S.q);b.append(el('span','n',inQ(q).length.toLocaleString()));return b}));
  const c={};inQ(S.q).forEach(w=>c[w.s]=(c[w.s]||0)+1);S.sel.forEach(s=>c[s]=c[s]||0);
- const p=el('div','ph'),g=el('div','segc'),x=el('section'),h=el('h3','','掲載サイト'),k=el('div','chips');
+ const p=el('div','ph'),g=el('div','segc'),x=el('section'),h=el('h3','','掲載サイト');
  Object.entries(SORT).forEach(([s,n])=>g.append(btn(n,s===S.sort,()=>go({sort:s}))));
  p.append(el('b','','並び順'),g);
- Object.entries(c).sort((a,b)=>b[1]-a[1]).forEach(([s,n])=>{const b=btn(s,S.sel.has(s),()=>tog(s));b.append(el('span','n',n));k.append(b)});
- x.append(h,k);const y=$('sitepanel').scrollTop;$('sitepanel').replaceChildren(p,x);$('sitepanel').scrollTop=y;
+ const R=Object.keys(c).sort((a,b)=>c[b]-c[a]||a.localeCompare(b,'ja')),done=new Set();
+ const line=(co,L)=>{if(!L.length)return;const r=el('div','co'),k=el('div','chips'),on=L.every(s=>S.sel.has(s));
+  const b=co==='その他'?el('span','cn0',co):btn(co,on,()=>{L.forEach(s=>on?S.sel.delete(s):S.sel.add(s));go({})},'cn0');if(b.type)b.title=`${co}のサイトをまとめて選ぶ`;
+  L.forEach(s=>{done.add(s);const b=btn(s,S.sel.has(s),()=>tog(s));b.append(el('span','n',c[s]));k.append(b)});r.append(b,k);x.append(r)};
+ x.append(h);CO.forEach(([co,L])=>line(co,R.filter(s=>L.includes(s))));line('その他',R.filter(s=>!done.has(s)));
+ const y=$('sitepanel').scrollTop;$('sitepanel').replaceChildren(p,x);$('sitepanel').scrollTop=y;
  const n=S.sel.size+(S.sort!=='n');
  $('sitelbl').textContent=n||'';$('sitebtn').classList.toggle('on',n>0);$('siterow').hidden=!n;
  $('siterow').replaceChildren(...(S.sort!=='n'?[btn(SORT[S.sort]+' ×',0,()=>go({sort:'n'}))]:[]),...[...S.sel].map(s=>btn(s+' ×',0,()=>tog(s))),btn('すべて外す',0,()=>{S.sel.clear();go({sort:'n'})}));
