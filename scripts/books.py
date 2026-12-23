@@ -38,8 +38,9 @@ def subtitle(long, short):
 
 
 def vol(b):
-    m = re.search(r'\d+', b.get('vs') or '')
-    return int(m[0]) if m else 0
+    s = b.get('vs') or ''
+    m = re.search(r'\d+', s)
+    return int(m[0]) if m else {'上': 1, '中': 2, '下': 2}.get(s[:1], 0)
 
 
 def main():
@@ -75,7 +76,8 @@ def main():
                         break
         if hit:
             b = max(hit, key=lambda b: ((b.get('ac') or 0) + (b.get('br') or 0), vol(b)))
-            out[no] = {'t': b['t'], 'v': b.get('vs') or '', 'ac': b.get('ac') or 0, 'ar': b.get('ar'), 'br': b.get('br') or 0, 'asin': b.get('asin') or '', 'bid': b.get('bid') or ''}
+            rel = [vol(x) for x in hit if (x.get('d') or '') <= now.date().isoformat()]      # 発売済みの巻だけ
+            out[no] = {'n': max(max(rel), 1) if rel else 0, 't': b['t'], 'v': b.get('vs') or '', 'ac': b.get('ac') or 0, 'ar': b.get('ar'), 'br': b.get('br') or 0, 'asin': b.get('asin') or '', 'bid': b.get('bid') or ''}
             how[h] += 1
     save('books.json', out)
     print('本', len(books), '一致', len(out), dict(how))

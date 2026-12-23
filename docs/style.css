@@ -180,8 +180,8 @@ a.ep:hover{color:var(--accent)}
   .cn0{line-height:16px;min-height:24px}
 }
 /* 数字の列（更新・開始・最新話・人気）：等幅の同じ書体・同じ大きさ・同じ色 */
-.ur .up,.ur .bg,.ur .ep,.ur .st,.ur .hb,.ur .bk,.ur .rt{font:11px/18px "BIZ UDGothic",monospace;color:var(--fg);text-align:right;padding-left:5px;padding-right:5px}
-.uh .up,.uh .bg,.uh .ep,.uh .st,.uh .hb,.uh .bk,.uh .rt{padding-left:0;padding-right:0;text-align:center}
+.ur .up,.ur .bg,.ur .ep,.ur .st,.ur .hb,.ur .vn,.ur .bk,.ur .rt{font:11px/18px "BIZ UDGothic",monospace;color:var(--fg);text-align:right;padding-left:5px;padding-right:5px}
+.uh .up,.uh .bg,.uh .ep,.uh .st,.uh .hb,.uh .vn,.uh .bk,.uh .rt{padding-left:0;padding-right:0;text-align:center}
 .ur .st.p3,.ur .st.p4{font-weight:700}
 .ur .st.p4{color:var(--onp4)}
 /* 話数：＋は右の余白に出し、数字の位置をずらさない */
@@ -204,7 +204,7 @@ a.ep:hover{color:var(--accent)}
 .uh .hs.asc::after{border:3px solid transparent;border-bottom-color:currentColor;border-top:0}
 @media (max-width:600px){.sitepanel .segc{flex-wrap:wrap}}
 /* 列のオンオフ */
-.x-au .au,.x-ep .ep,.x-up .up,.x-bg .bg,.x-st .st,.x-hb .hb,.x-bk .bk,.x-rt .rt{display:none}
+.x-au .au,.x-ep .ep,.x-up .up,.x-bg .bg,.x-st .st,.x-hb .hb,.x-vn .vn,.x-bk .bk,.x-rt .rt{display:none}
 .ur a.bk,.ur a.rt{text-decoration:none}.ur a.bk:hover,.ur a.rt:hover{color:var(--accent)}
 .ur .bk.z,.ur .rt.z{color:var(--muted)}
 .uh .hb,.uh .bk{letter-spacing:-.5px}
