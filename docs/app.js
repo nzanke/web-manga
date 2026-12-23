@@ -47,7 +47,7 @@ function draw(){
  const M=all.filter(w=>(!S.sel.size||S.sel.has(w.s)||w.o.some(o=>S.sel.has(o[0])))&&f.every(x=>w.k.includes(x)));
  const L=M;
  if(S.sort!=='n')L.sort((a,b)=>b[S.sort].localeCompare(a[S.sort])||b.n-a.n);
- $('count').textContent=`${L.length.toLocaleString()} 作品 / 全 ${all.length.toLocaleString()} 作品`;
+ $('count').textContent=(L.length<all.length?L.length.toLocaleString()+' / ':'')+all.length.toLocaleString()+'作品';
  $('list').replaceChildren(...L.slice(0,S.max).map(row));$('more').hidden=L.length<=S.max;
  const u=new URLSearchParams({q:S.q});if(S.sort!=='n')u.set('sort',S.sort);if(S.sel.size)u.set('site',[...S.sel].join('|'));history.replaceState(null,'','#'+u)}
 $('q').oninput=e=>go({find:e.target.value});

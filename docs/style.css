@@ -119,7 +119,12 @@ footer.site{margin-top:20px;font-size:11px;color:var(--muted);border-top:1px sol
 }
 
 /* 上部：主役の色の面。横いっぱいに広げる */
-.top{background:var(--main);margin:-10px 0 10px;padding:12px 0 10px;box-shadow:0 0 0 100vmax var(--main);clip-path:inset(0 -100vmax)}
+.top{background:var(--main);margin:-10px 0 10px;padding:12px 0 10px;border-image:conic-gradient(var(--main) 0 0) fill 0//0 100vmax}
+.top .cbar{margin:0;gap:12px;flex:0 0 auto;white-space:nowrap}
+.top .count,.top .about summary{color:var(--onmain2)}
+.top .about summary:hover{color:var(--onmain)}
+.top .qi{border-color:var(--mainline)}
+.top .aboutbox{color:var(--fg);background:var(--box);border-color:var(--line);white-space:normal;top:24px}
 .top .sitename a{color:var(--onmain)}
 .top .seg button{background:transparent;border-color:var(--mainline);color:var(--onmain2)}
 .top .seg button:hover{color:var(--onmain)}
@@ -148,6 +153,8 @@ a.ep:hover{color:var(--accent)}
 .up,.bg,.ep,.st{font-variant-numeric:tabular-nums}
 .uh>*{font-size:11px;color:var(--headfg);text-align:center}
 @media (max-width:600px){
+  .top .cbar{margin-left:auto;gap:10px}
+  .top .head{column-gap:8px}
   /* スマホは1作品1行。作者と更新日は出さない */
   .ur,.uh{grid-template-columns:24px minmax(0,1fr) 40px 54px 36px}
   .ur>*,.uh>*{padding:4px 4px}
