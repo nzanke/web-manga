@@ -38,9 +38,7 @@ const tog=s=>{S.sel.has(s)?S.sel.delete(s):S.sel.add(s);go({})};
 function head(){
  $('seg').replaceChildren(...[...D.seasons,['all','すべて']].map(([q,n])=>{const b=btn(n,q===S.q,()=>go({q}));b.setAttribute('aria-pressed',q===S.q);b.append(el('span','n',inQ(q).length.toLocaleString()));return b}));
  const c={};inQ(S.q).forEach(w=>c[w.s]=(c[w.s]||0)+1);S.sel.forEach(s=>c[s]=c[s]||0);
- const p=el('div','ph'),g=el('div','segc'),x=el('section'),h=el('h3','','掲載サイト');
- Object.entries(SORT).forEach(([s,n])=>g.append(btn(n,s===S.sort&&!S.asc,()=>go({sort:s,asc:false}))));
- p.append(el('b','','並び順'),g);
+ const x=el('section'),h=el('h3','','掲載サイト');
  const cp=el('div','ph'),cg=el('div','colp'),on=shown();cp.append(el('b','','表示する列'),cg);
  COL.filter(c=>c[mq.matches?3:2]).forEach(c=>{const lb=el('label'),cb=el('input');cb.type='checkbox';cb.checked=on.has(c[0]);cb.dataset.col=c[0];
   cb.onchange=()=>{cb.checked?on.add(c[0]):on.delete(c[0]);try{localStorage.setItem(ck(),JSON.stringify([...on]))}catch{}cols();fit()};lb.append(cb,c[1]);cg.append(lb)});
@@ -55,9 +53,9 @@ function head(){
  rows.filter(r=>r[1].length>2).forEach(r=>line(...r,true));rows.filter(r=>r[1].length<=2).forEach(r=>line(...r,false));
  const ap=R.filter(s=>APP.includes(s)),ot=R.filter(s=>!done.has(s)&&!APP.includes(s));
  if(ap.length)line('アプリ系',ap,true);if(ot.length)line('その他',ot,true);x.append(h,g2);
- const y=$('sitepanel').scrollTop;$('sitepanel').replaceChildren(p,cp,x);$('sitepanel').scrollTop=y;
+ const y=$('sitepanel').scrollTop;$('sitepanel').replaceChildren(cp,x);$('sitepanel').scrollTop=y;
  const so=S.sort!=='n'||S.asc,n=S.sel.size+so;
- $('sitelbl').textContent=n||'';$('sitebtn').classList.toggle('on',n>0);$('siterow').hidden=!n;
+ $('sitelbl').textContent=S.sel.size||'';$('sitebtn').classList.toggle('on',S.sel.size>0);$('siterow').hidden=!n;
  $('siterow').replaceChildren(...(so?[btn((S.asc?ASC:SORT)[S.sort]+' ×',0,()=>go({sort:'n',asc:false}))]:[]),...TG.map(([co,L])=>btn(co+' ×',0,()=>{L.forEach(s=>S.sel.delete(s));go({})})),...[...S.sel].filter(s=>!TG.some(t=>t[1].includes(s))).map(s=>btn(s+' ×',0,()=>tog(s))),btn('すべて外す',0,()=>{S.sel.clear();go({sort:'n',asc:false})}));
 }
 function row(w){
