@@ -15,8 +15,8 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 const btn=(x,on,f,c)=>{const b=el('button',c,x);b.type='button';if(on)b.classList.add('on');b.onclick=f;return b};
 const link=(c,u,x)=>{const a=el('a',c,x);if(/^https?:/.test(u))a.href=u;a.target='_blank';a.rel='noopener';return a};
 const nk=s=>s.normalize('NFKC').toLowerCase(),NOW=new Date(Date.now()+324e5).toISOString().slice(0,10),
- md=s=>(s.slice(0,4)===NOW.slice(0,4)?'':s.slice(2,4)+'/')+`${+s.slice(5,7)}/${+s.slice(8,10)}`,
- ago=s=>{const d=Math.round((Date.parse(NOW)-Date.parse(s))/864e5);return d<1?'今日':d<=7?`${d}日前`:d<=30?`${Math.floor(d/7)}週前`:md(s)};
+ md=s=>s.slice(5,7)+'/'+s.slice(8,10),old=s=>s.slice(0,4)===NOW.slice(0,4)?md(s):s.slice(2,4)+'/'+s.slice(5,7),
+ ago=s=>{const d=Math.round((Date.parse(NOW)-Date.parse(s))/864e5);return d<1?'今日':d<=7?`${d}日前`:d<=30?`${Math.floor(d/7)}週前`:old(s)};
 const host=u=>{try{return new URL(u).hostname}catch{return''}};
 D.works.forEach(w=>w.k=nk([w.t,w.a,w.s,...w.g,...w.o.map(o=>o[0])].join(' ')));
 $('at').textContent=`最終更新 ${D.at}`;
@@ -54,8 +54,8 @@ function row(w){
  ln.append(t);sb.append(ln);
  const a=el('span','au',w.a);a.title=w.a;
  const e=link('ep',w.v,''),k=/^(\d+)(.*)$/.exec(w.e);
- if(k)e.append(el('span','en','♯'+k[1]),el('span','es',k[2]));else e.append(el('span','en',w.e),el('span','es',''));
- e.title=`最新話を開く（${w.l} 更新）`;
+ if(k)e.append(el('span','es','♯'),el('span','en',k[1]),el('span','ex',k[2]==='+'?'+':''));else e.append(w.e);
+ e.title=`最新話 ${k?'♯':''}${w.e} を開く（${w.l} 更新）`;
  const n=el('span','st p'+[50,150,300,500].filter(x=>w.n>=x).length,w.n),c=document.createElement('span');n.title='マイリストに入れている人の数';c.append(i);
  const u=el('span','up',ago(w.l)),g=el('span','bg',md(w.b));u.title=`${w.l} 更新`;g.title=`${w.b} 開始`;
  li.append(c,sb,a,u,g,e,n);return li}

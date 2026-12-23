@@ -138,7 +138,7 @@ footer.site{margin-top:20px;font-size:11px;color:var(--muted);border-top:1px sol
 .top .sitebtn b{background:var(--gold);color:var(--ongold)}
 /* このサイト用：罫線のある表（作品・作者・更新・開始・最新話・人気） */
 .ulist{border-bottom:0}
-.ur,.uh{display:grid;grid-template-columns:26px minmax(0,1fr) 180px 58px 58px 52px 50px;gap:0;padding:0;align-items:stretch;border-bottom:1px solid var(--line)}
+.ur,.uh{display:grid;grid-template-columns:26px minmax(0,1fr) 180px 40px 40px 42px 38px;gap:0;padding:0;align-items:stretch;border-bottom:1px solid var(--line)}
 .ur>*,.uh>*{padding:2px 6px;border-left:1px solid var(--line);line-height:18px;min-width:0}
 .ur>:first-child,.uh>:first-child{border-left:0;padding:4px 0 0 6px}
 .uh{border:1px solid var(--line);border-bottom:0;background:var(--head);font-size:11px;color:var(--headfg);text-align:center}
@@ -156,7 +156,7 @@ a.ep:hover{color:var(--accent)}
   .top .cbar{margin-left:auto;gap:10px}
   .top .head{column-gap:8px}
   /* スマホは1作品1行。作者と更新日は出さない */
-  .ur,.uh{grid-template-columns:24px minmax(0,1fr) 40px 44px 36px}
+  .ur,.uh{grid-template-columns:24px minmax(0,1fr) 38px 40px 34px}
   .ur>*,.uh>*{padding:4px 4px}
   .ur>:first-child,.uh>:first-child{padding:6px 0 0 5px}
   .au,.up{display:none}
@@ -180,6 +180,13 @@ a.ep:hover{color:var(--accent)}
   .co{grid-template-columns:minmax(0,1fr);row-gap:3px;padding:5px 0 6px}
   .cn0{line-height:16px;min-height:24px}
 }
-/* 最新話：書体と大きさはほかの数字と同じ。左揃えで♯の位置をそろえる */
-.ur .ep{font-size:11px;text-align:left}
-.es{color:var(--muted)}
+/* 数字の列（更新・開始・最新話・人気）：等幅の同じ書体・同じ大きさ・同じ色 */
+.ur .up,.ur .bg,.ur .ep,.ur .st{font:11px/18px "BIZ UDGothic",monospace;color:var(--fg);text-align:right;padding-left:5px;padding-right:5px}
+.uh .up,.uh .bg,.uh .ep,.uh .st{padding-left:0;padding-right:0;text-align:center}
+.ur .st.p3,.ur .st.p4{font-weight:700}
+.ur .st.p4{color:var(--onp4)}
+/* 最新話：♯は左端、数字は3桁ぶんの右揃え。＋は右の余白に出す */
+.ur .ep{position:relative;text-align:center}
+.es{display:inline-block}
+.en{display:inline-block;width:3ch;text-align:right}
+.ex{position:absolute;right:0;width:1ch}
