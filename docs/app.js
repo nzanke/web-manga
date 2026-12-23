@@ -1,8 +1,7 @@
 (async()=>{
 const $=s=>document.getElementById(s),STEP=200,SORT={n:'人気順',b:'始まりが新しい順',l:'更新が新しい順'};
 const D=await(await fetch('data.json',{cache:'no-cache'})).json();
-const S={q:D.seasons[0][0],sort:'n',find:'',max:STEP,sel:new Set(),hid:false};
-let HID=new Set();try{HID=new Set(JSON.parse(localStorage.getItem('wm-hid')||'[]'))}catch{}
+const S={q:D.seasons[0][0],sort:'n',find:'',max:STEP,sel:new Set()};
 const H=new URLSearchParams(location.hash.slice(1));
 if(H.get('q')==='all'||D.seasons.some(s=>s[0]===H.get('q')))S.q=H.get('q');
 if(SORT[H.get('sort')])S.sort=H.get('sort');
@@ -32,13 +31,11 @@ function head(){
  $('siterow').replaceChildren(...(S.sort!=='n'?[btn(SORT[S.sort]+' ×',0,()=>go({sort:'n'}))]:[]),...[...S.sel].map(s=>btn(s+' ×',0,()=>tog(s))),btn('すべて外す',0,()=>{S.sel.clear();go({sort:'n'})}));
 }
 function row(w){
- const li=el('li','ur'),h=HID.has(w.u);if(h)li.classList.add('hid');
+ const li=el('li','ur');
  const i=el('img','fav');i.src=`https://www.google.com/s2/favicons?domain=${host(w.u)}&sz=32`;i.alt=w.s;i.title=[w.s,...w.o.map(o=>o[0])].join('・');i.width=i.height=14;i.loading='lazy';
- const sb=el('span','sb'),ln=el('span','ln'),t=link('un',w.u,w.t),m=el('span','meta');
+ const sb=el('span','sb'),ln=el('span','ln'),t=link('un',w.u,w.t);
  t.title=`${w.t}（${w.s}）\n${w.a}\n${w.b} 開始・${w.l} 更新${w.g.length?'\n'+w.g.join('・'):''}`;
- const x=btn('×',0,()=>{h?HID.delete(w.u):HID.add(w.u);try{localStorage.setItem('wm-hid',JSON.stringify([...HID]))}catch{}draw()},'hx');
- x.title=h?'一覧に戻す':'この作品を隠す';x.setAttribute('aria-label',x.title);
- m.append(x);ln.append(t,m);sb.append(ln);
+ ln.append(t);sb.append(ln);
  const a=el('span','au',w.a);a.title=w.a;
  const e=link('ep',w.v,w.e||`第${w.c}回${w.c>=15?'+':''}`);e.title=`${e.textContent}（${w.l} 更新）`;
  const n=el('span','st p'+[50,150,300,500].filter(x=>w.n>=x).length,w.n),c=document.createElement('span');n.title='マイリストに入れている人の数';c.append(i);
@@ -48,16 +45,13 @@ function draw(){
  head();
  const all=inQ(S.q),f=nk(S.find).split(/\s+/).filter(Boolean);
  const M=all.filter(w=>(!S.sel.size||S.sel.has(w.s)||w.o.some(o=>S.sel.has(o[0])))&&f.every(x=>w.k.includes(x)));
- const hn=M.filter(w=>HID.has(w.u)).length;if(!hn)S.hid=false;
- let L=M.filter(w=>HID.has(w.u)===S.hid);
+ const L=M;
  if(S.sort!=='n')L.sort((a,b)=>b[S.sort].localeCompare(a[S.sort])||b.n-a.n);
  $('count').textContent=`${L.length.toLocaleString()} 作品 / 全 ${all.length.toLocaleString()} 作品`;
- $('hidbtn').hidden=!hn;$('hidbtn').textContent=S.hid?'一覧に戻る':`隠した作品 ${hn}`;
  $('list').replaceChildren(...L.slice(0,S.max).map(row));$('more').hidden=L.length<=S.max;
  const u=new URLSearchParams({q:S.q});if(S.sort!=='n')u.set('sort',S.sort);if(S.sel.size)u.set('site',[...S.sel].join('|'));history.replaceState(null,'','#'+u)}
 $('q').oninput=e=>go({find:e.target.value});
 $('sitebtn').onclick=()=>{const o=$('sitepanel').hidden;$('sitepanel').hidden=!o;$('sitebtn').setAttribute('aria-expanded',o)};
-$('hidbtn').onclick=()=>go({hid:!S.hid});
 $('more').onclick=()=>{S.max+=STEP;draw()};
 draw();
 })().catch(()=>{document.getElementById('count').textContent='一覧を読み込めませんでした。時間をおいて開き直してください。'});
