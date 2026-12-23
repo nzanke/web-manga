@@ -56,7 +56,7 @@ def main():
     out.sort(key=lambda x: (-x['n'], x['b']))
     qs = sorted({x['q'] for x in out}, reverse=True)
     now = dt.datetime.now(dt.timezone(dt.timedelta(hours=9)))
-    json.dump({'at': now.strftime('%Y-%m-%d %H:%M'), 'seasons': [[q, f'{q[:4]}年{Q[int(q[-1])]}'] for q in qs], 'works': out},
+    json.dump({'at': now.strftime('%Y-%m-%d %H:%M'), 'seasons': [[q, f'{q[2:4]}年{Q[int(q[-1])]}'] for q in qs], 'works': out},
               open(os.path.join(ROOT, 'docs/data.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     p = os.path.join(ROOT, 'docs/index.html')
     h = open(p, encoding='utf-8').read()
