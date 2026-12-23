@@ -169,13 +169,17 @@ a.ep:hover{color:var(--accent)}
   .ur>*{align-content:center}
   .ur>:first-child{padding-top:0}
 }
-/* 絞り込み：運営会社ごとの行 */
-.co{display:grid;grid-template-columns:88px minmax(0,1fr);border-top:1px solid var(--line);padding:4px 0;align-items:start}
-.co .cn0{font-size:11px;font-weight:700;color:var(--headfg);text-align:left;padding:1px 0;line-height:18px}
-.sitepanel .co button.cn0{border:0;background:none;color:var(--headfg)}
-.sitepanel .co button.cn0:hover{text-decoration:underline}
-.sitepanel .co button.cn0.on{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--gold)}
-@media (max-width:600px){.co{grid-template-columns:86px minmax(0,1fr)}}
+/* 絞り込み：運営会社ごとの行。サイトが2つ以下の会社は2列に並べる */
+.cos{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+.co{display:grid;grid-template-columns:112px minmax(0,1fr);border-top:1px solid var(--line);padding:4px 0;align-items:start;align-content:start}
+.co.wide{grid-column:1/-1}
+.cn0{display:flex;gap:5px;align-items:center;font-size:11px;font-weight:700;color:var(--headfg);line-height:20px;cursor:pointer;white-space:nowrap}
+.cn0 input{width:14px;height:14px;margin:0;flex:0 0 14px;accent-color:var(--main);cursor:pointer}
+@media (max-width:600px){
+  .cos{column-gap:10px}
+  .co{grid-template-columns:minmax(0,1fr);row-gap:3px;padding:5px 0 6px}
+  .cn0{line-height:24px}
+}
 /* 最新話：左揃え。♯は必ず同じ位置に来る */
 .ur .ep{display:flex;justify-content:flex-start;align-items:center;padding-left:18px;font-family:"BIZ UDGothic","BIZ UDPGothic",monospace;font-size:12px}
 .es{font-size:11px;color:var(--muted)}

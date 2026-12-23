@@ -1,6 +1,7 @@
 (async()=>{
-// 運営会社ごとの掲載サイト（2つ以上ある会社だけ。ほかは「その他」）
-const CO=[["講談社",["コミックDAYS","マガポケ","ヤンマガWeb"]],["集英社",["少年ジャンプ+","となりのヤングジャンプ","ヤンジャン+","リマコミ+"]],["小学館",["ビッコミ","サンデーうぇぶり","マンガワン","裏サンデー","コロコロオンライン","フラコミlike!","やわらかスピリッツ","てれびくんヒーローコミックス"]],["KADOKAWA",["カドコミ","ニコニコ漫画","コミックエッセイ劇場"]],["秋田書店",["チャンピオンクロス","ヤンチャンWeb","Souffle","日刊月チャン"]],["白泉社",["ヤングアニマルWeb","花とゆめ+","マンガPark"]],["双葉社",["webアクション","がうがうモンスター"]],["芳文社",["COMIC FUZ","まんがタイムSquare","コミックトレイル"]],["一迅社",["一迅プラス","ゼロサムオンライン"]],["アルファポリス",["アルファポリス","ゼウスコミックス"]],["一二三書房",["コミックノヴァ","コミックポルカ"]],["スターツ出版",["comicグラスト","ベリーズカフェ","マンガゼグラ","noicomi"]],["マッグガーデン",["MAGCOMI","MAGKAN"]],["リイド社",["トーチweb","コミックボーダー","マンガルト"]],["文藝春秋",["BUNCOMI","Seasons","コミックエッセイルーム"]],["Gakken",["コミックノーラ","ガッコミ"]]];
+// 運営会社ごとの掲載サイト（2つ以上ある会社だけ）。APP は出版社以外が運営するもの。どちらにもないサイトは「その他」
+const CO=[["講談社",["コミックDAYS","マガポケ","ヤンマガWeb"]],["集英社",["少年ジャンプ+","となりのヤングジャンプ","ヤンジャン+","リマコミ+"]],["小学館",["ビッコミ","サンデーうぇぶり","マンガワン","裏サンデー","コロコロオンライン","フラコミlike!","やわらかスピリッツ","てれびくんヒーローコミックス"]],["KADOKAWA",["カドコミ","ニコニコ漫画","コミックエッセイ劇場"]],["秋田書店",["チャンピオンクロス","ヤンチャンWeb","Souffle","日刊月チャン"]],["白泉社",["ヤングアニマルWeb","花とゆめ+","マンガPark"]],["双葉社",["webアクション","がうがうモンスター"]],["芳文社",["COMIC FUZ","まんがタイムSquare","コミックトレイル"]],["一迅社",["一迅プラス","ゼロサムオンライン"]],["アルファポリス",["アルファポリス","ゼウスコミックス"]],["一二三書房",["コミックノヴァ","コミックポルカ"]],["スターツ出版",["comicグラスト","ベリーズカフェ","マンガゼグラ","noicomi"]],["マッグガーデン",["MAGCOMI","MAGKAN"]],["リイド社",["トーチweb","コミックボーダー","マンガルト"]],["文藝春秋",["BUNCOMI","Seasons","コミックエッセイルーム"]],["Gakken",["コミックノーラ","ガッコミ"]]],
+ APP=["pixivコミック","マンガボックス","マンガBANGコミックス","COMIC ROOM BASE","なみコミ","ドリコミ+","ビビビコミック","MANGABU!","よすみ","Letter"];
 const $=s=>document.getElementById(s),STEP=200,SORT={n:'人気順',b:'始まりが新しい順',l:'更新が新しい順'};
 const D=await(await fetch('data.json',{cache:'no-cache'})).json();
 const S={q:D.seasons[0][0],sort:'n',find:'',max:STEP,sel:new Set()};
@@ -27,14 +28,19 @@ function head(){
  Object.entries(SORT).forEach(([s,n])=>g.append(btn(n,s===S.sort,()=>go({sort:s}))));
  p.append(el('b','','並び順'),g);
  const R=Object.keys(c).sort((a,b)=>c[b]-c[a]||a.localeCompare(b,'ja')),done=new Set();
- const line=(co,L)=>{if(!L.length)return;const r=el('div','co'),k=el('div','chips'),on=L.every(s=>S.sel.has(s));
-  const b=co==='その他'?el('span','cn0',co):btn(co,on,()=>{L.forEach(s=>on?S.sel.delete(s):S.sel.add(s));go({})},'cn0');if(b.type)b.title=`${co}のサイトをまとめて選ぶ`;
-  L.forEach(s=>{done.add(s);const b=btn(s,S.sel.has(s),()=>tog(s));b.append(el('span','n',c[s]));k.append(b)});r.append(b,k);x.append(r)};
- x.append(h);CO.forEach(([co,L])=>line(co,R.filter(s=>L.includes(s))));line('その他',R.filter(s=>!done.has(s)));
+ const g2=el('div','cos'),TG=[],line=(co,L,wide)=>{if(L.length>1&&L.every(s=>S.sel.has(s)))TG.push([co,L]);const r=el('div','co'+(wide?' wide':'')),k=el('div','chips'),lb=el('label','cn0'),cb=el('input'),on=L.filter(s=>S.sel.has(s)).length;
+  cb.type='checkbox';cb.checked=on===L.length;cb.indeterminate=on>0&&on<L.length;cb.dataset.co=co;
+  cb.onchange=()=>{L.forEach(s=>on===L.length?S.sel.delete(s):S.sel.add(s));go({});document.querySelector(`#sitepanel input[data-co="${co}"]`)?.focus()};
+  lb.append(cb,co);L.forEach(s=>{const b=btn(s,S.sel.has(s),()=>tog(s));b.append(el('span','n',c[s]));k.append(b)});r.append(lb,k);g2.append(r)};
+ const rows=CO.map(([co,L])=>[co,R.filter(s=>L.includes(s))]).filter(r=>r[1].length);
+ rows.forEach(([,L])=>L.forEach(s=>done.add(s)));
+ rows.filter(r=>r[1].length>2).forEach(r=>line(...r,true));rows.filter(r=>r[1].length<=2).forEach(r=>line(...r,false));
+ const ap=R.filter(s=>APP.includes(s)),ot=R.filter(s=>!done.has(s)&&!APP.includes(s));
+ if(ap.length)line('アプリ系',ap,true);if(ot.length)line('その他',ot,true);x.append(h,g2);
  const y=$('sitepanel').scrollTop;$('sitepanel').replaceChildren(p,x);$('sitepanel').scrollTop=y;
  const n=S.sel.size+(S.sort!=='n');
  $('sitelbl').textContent=n||'';$('sitebtn').classList.toggle('on',n>0);$('siterow').hidden=!n;
- $('siterow').replaceChildren(...(S.sort!=='n'?[btn(SORT[S.sort]+' ×',0,()=>go({sort:'n'}))]:[]),...[...S.sel].map(s=>btn(s+' ×',0,()=>tog(s))),btn('すべて外す',0,()=>{S.sel.clear();go({sort:'n'})}));
+ $('siterow').replaceChildren(...(S.sort!=='n'?[btn(SORT[S.sort]+' ×',0,()=>go({sort:'n'}))]:[]),...TG.map(([co,L])=>btn(co+' ×',0,()=>{L.forEach(s=>S.sel.delete(s));go({})})),...[...S.sel].filter(s=>!TG.some(t=>t[1].includes(s))).map(s=>btn(s+' ×',0,()=>tog(s))),btn('すべて外す',0,()=>{S.sel.clear();go({sort:'n'})}));
 }
 function row(w){
  const li=el('li','ur');
