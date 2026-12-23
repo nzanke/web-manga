@@ -43,7 +43,9 @@ function row(w){
  t.title=`${w.t}（${w.s}）\n${w.a}\n${w.b} 開始・${w.l} 更新${w.g.length?'\n'+w.g.join('・'):''}`;
  ln.append(t);sb.append(ln);
  const a=el('span','au',w.a);a.title=w.a;
- const e=link('ep',w.v,w.e||`第${w.c}回${w.c>=15?'+':''}`);e.title=`${e.textContent}（${w.l} 更新）`;
+ const e=link('ep',w.v,''),k=/^(\d+)(.*)$/.exec(w.e);
+ if(k)e.append(el('span','en','♯'+k[1]),el('span','es',k[2]));else e.append(el('span','en',w.e),el('span','es',''));
+ e.title=`最新話を開く（${w.l} 更新）`;
  const n=el('span','st p'+[50,150,300,500].filter(x=>w.n>=x).length,w.n),c=document.createElement('span');n.title='マイリストに入れている人の数';c.append(i);
  const u=el('span','up',ago(w.l)),g=el('span','bg',md(w.b));u.title=`${w.l} 更新`;g.title=`${w.b} 開始`;
  li.append(c,sb,a,u,g,e,n);return li}

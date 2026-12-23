@@ -122,11 +122,17 @@ def ep_from_site(url, title):
 
 
 def ep_from_work(url):
-    """話ごとのリンクが無いサイト：作品ページの本文で最初に出てくる「第○話」を最新話とみなす"""
+    """話ごとのリンクが無いサイト：作品ページの本文から最新話を読む"""
     try:
         h = get(url, wait=1.5, tries=1)
     except Exception:
         return ''
     t = text(re.sub(r'(?s)<(script|style|head)[ >].*?</\1>', ' ', h or ''))
-    m = re.search(r'第\s*[0-9０-９]+(?:[.．\-－][0-9０-９]+)?\s*話', t)
+    t = re.sub(r'第\s*[0-9０-９]+\s*話(?:を|から)読む', ' ', t)      # 「第1話を読む」ボタンは最新話ではない
+    pat = r'第\s*[0-9０-９]+(?:[.．\-－][0-9０-９]+)?\s*話|Episode\s*[0-9]+'
+    if 'manga.nicovideo.jp' in url:                    # 古い順に並ぶので、いちばん大きい話数
+        n = [int(unicodedata.normalize('NFKC', re.search(r'[0-9０-９]+', x)[0])) for x in re.findall(pat, t)]
+        return f'第{max(n)}話' if n and max(n) > 1 else ''
+    t = t.split('公開終了した話は')[0]                  # ガンガンONLINE：この後ろに残るのは第1話だけ
+    m = re.search(pat, t)                              # ほかは新しい順なので、最初に出てくる話数
     return ep_label(m[0]) if m else ''

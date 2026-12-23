@@ -176,3 +176,7 @@ a.ep:hover{color:var(--accent)}
 .sitepanel .co button.cn0:hover{text-decoration:underline}
 .sitepanel .co button.cn0.on{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--gold)}
 @media (max-width:600px){.co{grid-template-columns:86px minmax(0,1fr)}}
+/* 最新話：♯と数字は右揃え、枝番（-1）や＋は右の決まった幅に置く */
+.ur .ep{display:flex;justify-content:center;align-items:center;font-family:"BIZ UDGothic","BIZ UDPGothic",monospace;font-size:12px}
+.en{flex:0 0 32px;text-align:right}
+.es{flex:0 0 16px;text-align:left;font-size:11px;color:var(--muted)}

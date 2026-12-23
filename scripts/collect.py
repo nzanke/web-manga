@@ -103,9 +103,10 @@ def updated_since(since):
 def details(limit=None):
     now = dt.datetime.now(JST)
     works, st = load('works.json', {}), load('state.json', {})
+    redo = set(load('redo.json', []))             # 読み方を直したときに、もう一度読む作品
     fresh = updated_since(st['details'] - 7200) if st.get('details') and not limit else set()
     first, floor = load('first_seen.json', {}), load('config.json', {}).get('floor', 0)
-    todo = [n for n, w in works.items() if ('ups' not in w or int(n) in fresh)
+    todo = [n for n, w in works.items() if ('ups' not in w or int(n) in fresh or n in redo)
             and first.get(key(w['title']), floor) >= floor]      # 以前に別サイトで始まっていた作品は見ない
     todo.sort(key=lambda n: -works[n]['star'])
     if limit:
@@ -121,13 +122,19 @@ def details(limit=None):
         u = d['ups'][0]
         w.update(title=d['title'] or w['title'], author=d['author'], tags=d['tags'], ups=len(d['ups']),
                  start=min(dates + [w['start']] if w.get('start') else dates), last=max(dates))
-        l, src = ep_label(u['t']), 'a'
+        # 単行本の発売告知などは飛ばし、直近3件のうち話数のある更新を使う
+        for v in d['ups'][:3]:
+            l, src = ep_label(v['t']), 'a'
+            if l and not l.endswith('巻'):
+                u = v
+                break
+            l = ''
         if not l and re.fullmatch(r'\d{1,3}(?:\.\d|-[①-⑳\d])?', u['t']):     # 「11-①」のような表記
             l = '第' + unicodedata.normalize('NFKC', u['t']) + '話'
         if not l:
             c = ok.setdefault(w['site'], [0, 0])
             if c[0] or c[1] < 4:          # 4回続けて読めないサイトは、その日はもう見に行かない
-                l = ep_from_site(u['u'], w['title'])[0] if u['u'].startswith('http') else ep_from_work(w['url'])
+                l = ep_from_site(u['u'], w['title'])[0] if u['u'].startswith('http') and 'nicovideo' not in w['url'] else ep_from_work(w['url'])
                 src = 's'
                 c[0 if l else 1] += 1
         w.update(ep=l, ep_src=src if l else '', ep_url=u['u'] if u['u'].startswith('http') else w['url'])
@@ -136,6 +143,8 @@ def details(limit=None):
     save('works.json', works)
     if not limit or 'details' not in st:      # 次回は、ここより後に更新された作品を見直す
         st['details'] = int(now.timestamp()); save('state.json', st)
+    if redo and not limit:
+        save('redo.json', [])
     print('作品ページ', len(todo), '話数が読めた/読めない', ok, flush=True)
 
 

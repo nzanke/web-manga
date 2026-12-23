@@ -11,6 +11,36 @@ def season(d):
     return f'{y}-{(m - 1) // 3 + 1}'
 
 
+KAN = {c: i for i, c in enumerate('〇一二三四五六七八九')}
+
+
+def kan(t):
+    """漢数字（百の位まで）を数にする"""
+    n = cur = 0
+    for c in t:
+        if c in '十百':
+            n += (cur or 1) * (10 if c == '十' else 100)
+            cur = 0
+        else:
+            cur = KAN[c]
+    return n + cur
+
+
+def number(ep, ups):
+    """話数の表記をすべて数字だけにする。「第6-1話」→6-1、「第十五話」→15、読切→1、最終話→完結、不明→更新の回数"""
+    if m := re.search(r'(\d+)([-.]\d+)?', ep):
+        return str(int(m[1])) + (m[2] or '')
+    if m := re.search(r'第([一二三四五六七八九十百]+)', ep):
+        return str(kan(m[1]))
+    if re.match('最終|エピローグ', ep):
+        return '完結'
+    if re.match('読切|読み切り', ep):
+        return '1'
+    if ep.startswith('プロローグ'):
+        return '0'
+    return f'{ups}+' if ups >= 15 else str(ups)
+
+
 def main():
     works, first, reg = load('works.json', {}), load('first_seen.json', {}), load('registered.json', {})
     conf = load('config.json', {})
@@ -45,13 +75,13 @@ def main():
         start = min(x[2] for x in g)
         start = max(start, conf['from'])
         if not w.get('ep'):                    # 話数が読めないサイトなら、同じ作品を載せている別サイトの話数を使う
-            alt = max((x[3] for x in g if x[3].get('ep')), key=lambda x: x['last'], default=None)
+            near = (dt.date.fromisoformat(w['last']) - dt.timedelta(days=10)).isoformat()     # 更新が止まったサイトの話数は使わない
+            alt = max((x[3] for x in g if x[3].get('ep') and x[3]['last'] >= near), key=lambda x: x['last'], default=None)
             if alt:
                 w = {**w, 'ep': alt['ep'], 'ep_url': alt['ep_url'], 'last': alt['last']}
-        ep = re.sub(r'^(?=\d+(?:[.-]\d+)?話$)', '第', w.get('ep', ''))
-        ep = re.sub(r'^(?:#|♯|[A-Za-z]+\.?)(\d+(?:[.-]\d+)?)$', r'第\1話', ep)      # 「#2-1」「episode.3」なども「第○話」に
+        ep = number(w.get('ep', ''), w.get('ups', 0))
         out.append({'t': w['title'], 'a': w.get('author', ''), 's': w['site_name'], 'q': season(start), 'b': start, 'l': w['last'],
-                    'e': ep, 'c': w.get('ups', 0), 'n': star, 'u': w['url'], 'v': w.get('ep_url') or w['url'], 'g': w.get('tags', [])[:6],
+                    'e': ep, 'n': star, 'u': w['url'], 'v': w.get('ep_url') or w['url'], 'g': w.get('tags', [])[:6],
                     'o': [[x[3]['site_name'], x[3]['url']] for x in g[1:]]})
     out.sort(key=lambda x: (-x['n'], x['b']))
     qs = sorted({x['q'] for x in out}, reverse=True)

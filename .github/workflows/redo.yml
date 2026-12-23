@@ -1,0 +1,21 @@
+name: 話数の読み直し
+on:
+  push:
+    paths: ['data/redo.json']
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: daily}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python scripts/collect.py details
+      - run: python scripts/build.py
+      - run: |
+          git config user.name nzanke; git config user.email nzanke@users.noreply.github.com
+          git add data docs; git diff --cached --quiet || git commit -m "話数の読み直し"
+          git pull --rebase -X theirs && git push
