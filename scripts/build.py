@@ -49,6 +49,7 @@ def main():
             if alt:
                 w = {**w, 'ep': alt['ep'], 'ep_url': alt['ep_url'], 'last': alt['last']}
         ep = re.sub(r'^(?=\d+(?:[.-]\d+)?話$)', '第', w.get('ep', ''))
+        ep = re.sub(r'^(?:#|♯|[A-Za-z]+\.?)(\d+(?:[.-]\d+)?)$', r'第\1話', ep)      # 「#2-1」「episode.3」なども「第○話」に
         out.append({'t': w['title'], 'a': w.get('author', ''), 's': w['site_name'], 'q': season(start), 'b': start, 'l': w['last'],
                     'e': ep, 'c': w.get('ups', 0), 'n': star, 'u': w['url'], 'v': w.get('ep_url') or w['url'], 'g': w.get('tags', [])[:6],
                     'o': [[x[3]['site_name'], x[3]['url']] for x in g[1:]]})

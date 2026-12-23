@@ -10,7 +10,9 @@ if(H.get('site'))H.get('site').split('|').forEach(s=>S.sel.add(s));
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const btn=(x,on,f,c)=>{const b=el('button',c,x);b.type='button';if(on)b.classList.add('on');b.onclick=f;return b};
 const link=(c,u,x)=>{const a=el('a',c,x);if(/^https?:/.test(u))a.href=u;a.target='_blank';a.rel='noopener';return a};
-const nk=s=>s.normalize('NFKC').toLowerCase(),md=s=>`${+s.slice(5,7)}/${+s.slice(8,10)}`;
+const nk=s=>s.normalize('NFKC').toLowerCase(),NOW=new Date(Date.now()+324e5).toISOString().slice(0,10),
+ md=s=>(s.slice(0,4)===NOW.slice(0,4)?'':s.slice(2,4)+'/')+`${+s.slice(5,7)}/${+s.slice(8,10)}`,
+ ago=s=>{const d=Math.round((Date.parse(NOW)-Date.parse(s))/864e5);return d<1?'今日':d<=7?`${d}日前`:d<=30?`${Math.floor(d/7)}週前`:md(s)};
 const host=u=>{try{return new URL(u).hostname}catch{return''}};
 D.works.forEach(w=>w.k=nk([w.t,w.a,w.s,...w.g,...w.o.map(o=>o[0])].join(' ')));
 $('at').textContent=`最終更新 ${D.at}`;
@@ -38,11 +40,12 @@ function row(w){
  x.title=h?'一覧に戻す':'この作品を隠す';x.setAttribute('aria-label',x.title);
  m.append(x);ln.append(t,m);sb.append(ln);
  const a=el('span','au',w.a);a.title=w.a;
- const e=link('ep',w.v,w.e||`更新${w.c}回${w.c>=15?'+':''}`);e.title=`${e.textContent}（${w.l} 更新）`;
- const s=el('span','st'),n=el('span','cn'+(w.n>=300?' hot':''),w.n);n.title='マイリストに入れている人の数';s.append(n);
- li.append(el('span','ud',md(S.sort==='l'?w.l:w.b)),i,sb,a,el('span','up',md(S.sort==='l'?w.b:w.l)),e,s);return li}
+ const e=link('ep',w.v,w.e||`第${w.c}回${w.c>=15?'+':''}`);e.title=`${e.textContent}（${w.l} 更新）`;
+ const n=el('span','st'+(w.n>=300?' hot':''),w.n),c=document.createElement('span');n.title='マイリストに入れている人の数';c.append(i);
+ const u=el('span','up',ago(w.l)),g=el('span','bg',md(w.b));u.title=`${w.l} 更新`;g.title=`${w.b} 開始`;
+ li.append(c,sb,a,u,g,e,n);return li}
 function draw(){
- head();const l=S.sort==='l';$('dh').textContent=l?'更新':'開始';document.querySelector('.uh .up').textContent=l?'開始':'更新';
+ head();
  const all=inQ(S.q),f=nk(S.find).split(/\s+/).filter(Boolean);
  const M=all.filter(w=>(!S.sel.size||S.sel.has(w.s)||w.o.some(o=>S.sel.has(o[0])))&&f.every(x=>w.k.includes(x)));
  const hn=M.filter(w=>HID.has(w.u)).length;if(!hn)S.hid=false;
