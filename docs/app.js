@@ -7,10 +7,10 @@ const CO=[["講談社",["コミックDAYS","マガポケ","ヤンマガWeb"]],["
  // 一覧に出す5文字以内の略称（ここに無いサイトは名前のまま。長ければ「コミック」などを除いた頭5文字）
  AB={"コミックDAYS":"デイズ","pixivコミック":"ピクシブ","ニコニコ漫画":"ニコニコ","少年ジャンプ+":"ジャンプ+","アルファポリス":"アルファ","ガンガンONLINE":"ガンガン","ヤンマガWeb":"ヤンマガ","COMIC Y-OURS":"ユアーズ","きら星ポータル":"きら星","チャンピオンクロス":"ﾁｬﾝﾋﾟｵﾝ","コミックノヴァ":"ノヴァ","webアクション":"アクション","サンデーうぇぶり":"サンデー","がうがうモンスター":"がうがう","くらげバンチ":"バンチ","ヤンチャンWeb":"ヤンチャン","マンガボックス":"ボックス","ヤンジャン+":"ヤンジャ+","コミックエッセイ劇場":"エッセイ","コミックエッセイルーム":"クレア","コミックグロウル":"グロウル","となりのヤングジャンプ":"ヤンジャン","ヤングアニマルWeb":"アニマル","コミックガルド":"ガルド","ゼロサムオンライン":"ゼロサム","MAGCOMI":"マグコミ","花とゆめ+":"花ゆめ+","ビビビコミック":"ビビビ","COMIC ROOM BASE":"ルーム","COMICリュウライブ":"リュウ","ゼノン編集部":"ゼノン","マンガゼグラ":"ゼグラ","コロコロオンライン":"コロコロ","コミック アース・スター":"アース","マンガよもんが":"よもんが","MANGABU!":"マンガブ","コミックPASH! neo":"パッシュ","COMIC FUZ":"ファズ","comicグラスト":"グラスト","ファイアCROSS":"ファイア","フラコミlike!":"フラコミ","マンガBANGコミックス":"バン","ベリーズカフェ":"ベリーズ","comicブースト":"ブースト","まんがタイムSquare":"まんタイ","COMICリュエル":"リュエル","HERO'S Web":"ヒーローズ","マンガSPA!":"スパ","COMIC OGYAAA!!":"オギャー","やわらかスピリッツ":"やわスピ","ゼウスコミックス":"ゼウス","COMIC熱帯":"熱帯","COMIC ポルタ":"ポルタ","ぴあコミック":"ぴあ","コミックノーラ":"ノーラ","OUR FEEL":"アワフィル","FEEL web":"フィール","MAGKAN":"マグカン","トーチweb":"トーチ","コミックボーダー":"ボーダー","コミックポルカ":"ポルカ","コミックトレイル":"トレイル","マンガPark":"パーク","Seasons":"シーズンズ","Letter":"レター","ゴラクエッグ":"ゴラク","パイコミックス":"パイ","BUNCOMI":"ブンコミ","Souffle":"スフレ","てれびくんヒーローコミックス":"てれびくん","noicomi":"ノイコミ","日刊月チャン":"月チャン","SHURO":"シュロ"},
  ab=s=>AB[s]||(s.length<=5?s:(s.replace(/^(コミック|マンガ|まんが|comic|manga)\s*|(コミックス?|web|オンライン)$/gi,'')||s).slice(0,5));
-const $=s=>document.getElementById(s),STEP=200,SORT={n:'人気順',h:'はてブ順',b:'始まりが新しい順',l:'更新が新しい順',e:'話数が多い順',k:'単行本の評価数順',r:'単行本の星が高い順'},ASC={n:'人気が低い順',h:'はてブが少ない順',b:'始まりが古い順',l:'更新が古い順',e:'話数が少ない順',k:'単行本の評価数が少ない順',r:'単行本の星が低い順'};
+const $=s=>document.getElementById(s),STEP=200,SORT={n:'人気順',h:'はてブ順',b:'始まりが新しい順',l:'更新が新しい順',e:'話数が多い順',k:'Amazon順',r:'読メ順'},ASC={n:'人気が低い順',h:'はてブが少ない順',b:'始まりが古い順',l:'更新が古い順',e:'話数が少ない順',k:'Amazonが少ない順',r:'読メが少ない順'};
 const D=await(await fetch('data.json',{cache:'no-cache'})).json();
 // 列：[クラス, 名前, PCの幅, スマホの幅（0は出せない）, PCで最初から出す, スマホで最初から出す, 並び替えの記号]
-const COL=[['au','作者',180,0,1,0,''],['ep','話数',43,41,1,1,'e'],['up','更新',40,38,1,0,'l'],['bg','開始',40,38,1,1,'b'],['st','人気',38,34,1,1,'n'],['hb','はてブ',40,38,1,0,'h'],['bk','単行本',40,38,1,0,'k'],['rt','評価',32,30,1,0,'r']];
+const COL=[['au','作者',180,0,1,0,''],['ep','話数',43,41,1,1,'e'],['up','更新',40,38,1,0,'l'],['bg','開始',40,38,1,1,'b'],['st','人気',38,34,1,1,'n'],['hb','はてブ',40,38,1,0,'h'],['bk','Amazon',42,40,1,0,'k'],['rt','読メ',38,34,1,0,'r']];
 const mq=matchMedia('(max-width:600px)'),ck=()=>mq.matches?'wm-cols-sp':'wm-cols-pc';
 const shown=()=>{let v=null;try{v=JSON.parse(localStorage.getItem(ck()))}catch{}return new Set(Array.isArray(v)?v:COL.filter(c=>c[mq.matches?5:4]).map(c=>c[0]))};
 function cols(){ // 選んだ列に、並び替えに使っている列を足して出す
@@ -75,8 +75,9 @@ function row(w){
  c.append(i,sp);
  const u=el('span','up',ago(w.l)),g=el('span','bg',md(w.b));u.title=`${w.l} 更新`;g.title=`${w.b} 開始`;
  const hb=el('span','hb'+(w.h?'':' z'),w.h??'');hb.title=w.h==null?'集計前':'はてなブックマークの合計（作品ページと各話）';
- const K=w.m,bk=K?link('bk',K[5]?'https://www.amazon.co.jp/dp/'+K[5]:'',K[0]):el('span','bk'),rt=el('span','rt',K&&K[1]?K[1].toFixed(1):'');
- if(K){bk.title=`単行本${K[4]?' '+K[4]+'巻':''}：Amazon ${K[2]}件・読書メーター ${K[3]}人`;rt.title=`Amazonの星の平均（${K[2]}件）`}
+ const K=w.m,vl=K&&K[2]?`${K[2]}巻`:'単行本',num=(c,u,v)=>{const x=K?link(c+(v?'':' z'),u,v):el('span',c);return x},
+  bk=num('bk',K&&K[3]?'https://www.amazon.co.jp/dp/'+K[3]:'',K&&K[0]),rt=num('rt',K&&K[4]?'https://bookmeter.com/books/'+K[4]:'',K&&K[1]);
+ if(K){bk.title=`Amazonのレビュー数（${vl}）`;rt.title=`読書メーターの登録数（${vl}）`}
  li.append(c,sb,a,e,u,g,n,hb,bk,rt);return li}
 // PC：作者を題名と同じ行数まで折り返す（題名が1行なら1行のまま）
 function fit(){
@@ -91,7 +92,7 @@ function draw(){
  const L=[...M];
  // 値のないもの（話数が「完結」、はてブ未集計）は、どちら向きでも最後に置く
  const V={n:w=>w.n,h:w=>w.h,k:w=>w.m&&w.m[0],r:w=>w.m&&w.m[1],b:w=>w.b,l:w=>w.l,e:w=>{const m=/^(\d+)(?:[-.](\d+))?.*?(\+)?$/.exec(w.e);return m?+m[1]+(m[2]?+m[2]/100:0)+(m[3]?.5:0):null}}[S.sort],dir=S.asc?1:-1;
- L.sort((a,b)=>{const x=V(a),y=V(b);return x==null||y==null?(x==null)-(y==null)||b.n-a.n:x<y?-dir:x>y?dir:(S.sort==='r'?b.m[0]-a.m[0]:0)||b.n-a.n});
+ L.sort((a,b)=>{const x=V(a),y=V(b);return x==null||y==null?(x==null)-(y==null)||b.n-a.n:x<y?-dir:x>y?dir:b.n-a.n});
  $('count').textContent=(L.length<all.length?L.length.toLocaleString()+' / ':'')+all.length.toLocaleString()+'作品';
  cols();document.querySelectorAll('.hs').forEach(x=>{const on=x.dataset.k===S.sort;x.classList.toggle('on',on);x.classList.toggle('asc',on&&S.asc);x.title=(on&&!S.asc?ASC:SORT)[x.dataset.k]+'にする'});$('list').replaceChildren(...L.slice(0,S.max).map(row));$('more').hidden=L.length<=S.max;fit();
  const u=new URLSearchParams({q:S.q});if(S.sort!=='n')u.set('sort',S.sort);if(S.asc)u.set('asc','1');if(S.sel.size)u.set('site',[...S.sel].join('|'));history.replaceState(null,'','#'+u)}

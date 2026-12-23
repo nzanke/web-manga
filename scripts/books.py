@@ -75,7 +75,7 @@ def main():
                         break
         if hit:
             b = max(hit, key=lambda b: ((b.get('ac') or 0) + (b.get('br') or 0), vol(b)))
-            out[no] = {'t': b['t'], 'v': b.get('vs') or '', 'ac': b.get('ac') or 0, 'ar': b.get('ar'), 'br': b.get('br') or 0, 'asin': b.get('asin') or ''}
+            out[no] = {'t': b['t'], 'v': b.get('vs') or '', 'ac': b.get('ac') or 0, 'ar': b.get('ar'), 'br': b.get('br') or 0, 'asin': b.get('asin') or '', 'bid': b.get('bid') or ''}
             how[h] += 1
     save('books.json', out)
     print('本', len(books), '一致', len(out), dict(how))
