@@ -1,6 +1,7 @@
-/* 見た目はアニメニュース検索（nzanke/anime-news-all）と同じ。末尾だけこのサイト用の追加 */
-:root{color-scheme:dark;
-  --fg:#ddd;--muted:#8a9db3;--line:#258;--accent:#7bd;--bg:#000;--box:rgba(7,28,48,.74);--pale:#0d2741;--tab:#012;--hot:#e44;--read:#37a;--head:#258;--headfg:#fff;--on:#258;--onfg:#fff;--onn:#cde;--hotbg:#2a1212;
+/* 部品の形はアニメニュース検索（nzanke/anime-news-all）と同じ。配色と表はこのサイト用 */
+/* 配色：地＝生成り、主役＝深緑、差し色＝朱と山吹（深緑の補色側） */
+:root{color-scheme:light;
+  --main:#143c33;--onmain:#fffaf0;--onmain2:#c9dbd0;--mainline:#4f7a6c;--gold:#e5ab35;--ongold:#2a1d00;--bg:#f5efe1;--box:#fffdf8;--pale:#f8f3e7;--tab:#fffdf8;--line:#cdc1a6;--fg:#26241e;--muted:#6a6352;--accent:#0d5c49;--read:#716a56;--hot:#b83a1b;--head:#dde3d2;--headfg:#143c33;--on:#143c33;--onfg:#fffaf0;--onn:#c9dbd0;--hotbg:#fbe4d8;--p1:#fbeecb;--p2:#f8d999;--p3:#f0a96c;--p4:#b83a1b;--onp4:#fff;
   --title:"Tahoma","Arial",sans-serif;
   --sans:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif}
 *{box-sizing:border-box}
@@ -122,6 +123,19 @@ footer.site{margin-top:20px;font-size:11px;color:var(--muted);border-top:1px sol
 .ur.hid .un{color:var(--read)}
 .hidbtn{font-size:11px;padding:0 8px;border:1px solid var(--line);border-radius:3px;background:var(--tab);color:var(--muted);cursor:pointer;margin-left:auto}
 
+/* 上部：主役の色の面。横いっぱいに広げる */
+.top{background:var(--main);margin:-10px 0 10px;padding:12px 0 10px;box-shadow:0 0 0 100vmax var(--main);clip-path:inset(0 -100vmax)}
+.top .sitename a{color:var(--onmain)}
+.top .seg button{background:transparent;border-color:var(--mainline);color:var(--onmain2)}
+.top .seg button:hover{color:var(--onmain)}
+.top .seg .n{color:inherit;opacity:.85}
+.top .seg button.on .n{color:var(--ongold);opacity:1}
+.top .seg button.on{background:var(--gold);border-color:var(--gold);color:var(--ongold)}
+.top .sbar{margin:4px 0 0}
+.top #q{background:var(--box);border-color:var(--box);color:var(--fg)}
+.top .sitebtn{background:transparent;border-color:var(--mainline);color:var(--onmain2)}
+.top .sitebtn:hover,.top .sitebtn[aria-expanded=true],.top .sitebtn.on{color:var(--onmain);border-color:var(--gold)}
+.top .sitebtn b{background:var(--gold);color:var(--ongold)}
 /* このサイト用：罫線のある表（作品・作者・更新・開始・最新話・人気） */
 .ulist{border-bottom:0}
 .ur,.uh{display:grid;grid-template-columns:26px minmax(0,1fr) 180px 58px 58px 78px 50px;gap:0;padding:0;align-items:stretch;border-bottom:1px solid var(--line)}
@@ -134,7 +148,8 @@ footer.site{margin-top:20px;font-size:11px;color:var(--muted);border-top:1px sol
 .ep{font-size:12px;text-align:right;color:var(--fg);text-decoration:none;white-space:nowrap}
 a.ep:hover{color:var(--accent)}
 .st{font-size:12px;text-align:right;color:var(--fg)}
-.st.hot{color:var(--hot);font-weight:700}
+/* 人気の段階：50・150・300・500人以上 */
+.st.p1{background:var(--p1)}.st.p2{background:var(--p2)}.st.p3{background:var(--p3);font-weight:700}.st.p4{background:var(--p4);color:var(--onp4);font-weight:700}
 .up,.bg,.ep,.st{font-variant-numeric:tabular-nums}
 .uh>*{font-size:11px;color:var(--headfg);text-align:center}
 @media (max-width:600px){

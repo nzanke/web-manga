@@ -41,7 +41,7 @@ function row(w){
  m.append(x);ln.append(t,m);sb.append(ln);
  const a=el('span','au',w.a);a.title=w.a;
  const e=link('ep',w.v,w.e||`第${w.c}回${w.c>=15?'+':''}`);e.title=`${e.textContent}（${w.l} 更新）`;
- const n=el('span','st'+(w.n>=300?' hot':''),w.n),c=document.createElement('span');n.title='マイリストに入れている人の数';c.append(i);
+ const n=el('span','st p'+[50,150,300,500].filter(x=>w.n>=x).length,w.n),c=document.createElement('span');n.title='マイリストに入れている人の数';c.append(i);
  const u=el('span','up',ago(w.l)),g=el('span','bg',md(w.b));u.title=`${w.l} 更新`;g.title=`${w.b} 開始`;
  li.append(c,sb,a,u,g,e,n);return li}
 function draw(){
