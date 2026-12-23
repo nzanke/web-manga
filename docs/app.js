@@ -1,7 +1,9 @@
 (async()=>{
 // 運営会社ごとの掲載サイト（2つ以上ある会社だけ）。APP は出版社以外が運営するもの。どちらにもないサイトは「その他」
 const CO=[["講談社",["コミックDAYS","マガポケ","ヤンマガWeb"]],["集英社",["少年ジャンプ+","となりのヤングジャンプ","ヤンジャン+","リマコミ+"]],["小学館",["ビッコミ","サンデーうぇぶり","マンガワン","裏サンデー","コロコロオンライン","フラコミlike!","やわらかスピリッツ","てれびくんヒーローコミックス"]],["KADOKAWA",["カドコミ","ニコニコ漫画","コミックエッセイ劇場"]],["秋田書店",["チャンピオンクロス","ヤンチャンWeb","Souffle","日刊月チャン"]],["白泉社",["ヤングアニマルWeb","花とゆめ+","マンガPark"]],["双葉社",["webアクション","がうがうモンスター"]],["芳文社",["COMIC FUZ","まんがタイムSquare","コミックトレイル"]],["一迅社",["一迅プラス","ゼロサムオンライン"]],["アルファポリス",["アルファポリス","ゼウスコミックス"]],["一二三書房",["コミックノヴァ","コミックポルカ"]],["スターツ出版",["comicグラスト","ベリーズカフェ","マンガゼグラ","noicomi"]],["マッグガーデン",["MAGCOMI","MAGKAN"]],["リイド社",["トーチweb","コミックボーダー","マンガルト"]],["文藝春秋",["BUNCOMI","Seasons","コミックエッセイルーム"]],["Gakken",["コミックノーラ","ガッコミ"]]],
- APP=["pixivコミック","マンガボックス","マンガBANGコミックス","COMIC ROOM BASE","なみコミ","ドリコミ+","ビビビコミック","MANGABU!","よすみ","Letter"];
+ APP=["pixivコミック","マンガボックス","マンガBANGコミックス","COMIC ROOM BASE","なみコミ","ドリコミ+","ビビビコミック","MANGABU!","よすみ","Letter"],
+ // 1社1サイト。1年の新作が MID 作品以上なら会社名の行に、足りなければ「その他」に出す
+ SOLO={"ガンガンONLINE":"スクウェア・エニックス","COMIC Y-OURS":"少年画報社","きら星ポータル":"BookLive","竹コミ":"竹書房","コロナEX":"TOブックス","くらげバンチ":"新潮社","コミックグロウル":"ブシロードワークス","Gコミ":"ジーオーティー","コミックガルド":"オーバーラップ","キミコミ":"キルタイム","ライコミ":"マイクロマガジン社","マンガよもんが":"ぶんか社","コミック アース・スター":"アース・スター エンターテイメント","コミックPASH! neo":"主婦と生活社","ファイアCROSS":"ホビージャパン","COMICリュウライブ":"徳間書店","ゼノン編集部":"コアミックス","comicブースト":"幻冬舎コミックス","COMICリュエル":"実業之日本社","HERO'S Web":"ヒーローズ","マンガSPA!":"扶桑社","COMIC OGYAAA!!":"ホーム社","アサコミ":"朝日新聞出版","COMIC熱帯":"光文社","COMIC ポルタ":"イースト・プレス","ぴあコミック":"ぴあ","OUR FEEL":"シュークリーム","FEEL web":"祥伝社","SHURO":"マガジンハウス","パイコミックス":"パイ インターナショナル","ハヤコミ":"早川書房","栞":"大洋図書","ツイ4":"星海社"},MID=20;
 const $=s=>document.getElementById(s),STEP=200,SORT={n:'人気順',b:'始まりが新しい順',l:'更新が新しい順'};
 const D=await(await fetch('data.json',{cache:'no-cache'})).json();
 const S={q:D.seasons[0][0],sort:'n',find:'',max:STEP,sel:new Set()};
@@ -18,6 +20,7 @@ const nk=s=>s.normalize('NFKC').toLowerCase(),NOW=new Date(Date.now()+324e5).toI
 const host=u=>{try{return new URL(u).hostname}catch{return''}};
 D.works.forEach(w=>w.k=nk([w.t,w.a,w.s,...w.g,...w.o.map(o=>o[0])].join(' ')));
 $('at').textContent=`最終更新 ${D.at}`;
+const YC={};D.works.forEach(w=>[w.s,...w.o.map(o=>o[0])].forEach(x=>{const k=x+w.b.slice(0,4);YC[k]=(YC[k]||0)+1;YC[x]=Math.max(YC[x]||0,YC[k])}));
 const inQ=q=>q==='all'?D.works:D.works.filter(w=>w.q===q);
 const go=o=>{Object.assign(S,o,{max:STEP});draw()};
 const tog=s=>{S.sel.has(s)?S.sel.delete(s):S.sel.add(s);go({})};
@@ -33,6 +36,7 @@ function head(){
   cb.onchange=()=>{L.forEach(s=>on===L.length?S.sel.delete(s):S.sel.add(s));go({});document.querySelector(`#sitepanel input[data-co="${co}"]`)?.focus()};
   lb.append(cb,co);L.forEach(s=>{const b=btn(s,S.sel.has(s),()=>tog(s));b.append(el('span','n',c[s]));k.append(b)});r.append(lb,k);g2.append(r)};
  const rows=CO.map(([co,L])=>[co,R.filter(s=>L.includes(s))]).filter(r=>r[1].length);
+ Object.keys(SOLO).filter(s=>c[s]&&YC[s]>=MID).sort((a,b)=>YC[b]-YC[a]).forEach(s=>rows.push([SOLO[s],[s]]));
  rows.forEach(([,L])=>L.forEach(s=>done.add(s)));
  rows.filter(r=>r[1].length>2).forEach(r=>line(...r,true));rows.filter(r=>r[1].length<=2).forEach(r=>line(...r,false));
  const ap=R.filter(s=>APP.includes(s)),ot=R.filter(s=>!done.has(s)&&!APP.includes(s));
