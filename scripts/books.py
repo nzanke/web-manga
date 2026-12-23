@@ -1,5 +1,5 @@
 """単行本の評価。マンガ注目度ランキング（nzanke/manga-ranking）のデータと題名・作者で突き合わせ、data/books.json に保存する
-1作品につき、評価の数（Amazonのレビュー数＋読書メーターの登録数）がいちばん多い巻を使う"""
+Amazonのレビュー数と読書メーターの登録数は第1巻のものだけを使い、第1巻がデータに無い作品は空欄にする"""
 import collections
 from collect import *
 
@@ -97,9 +97,12 @@ def main():
         if not hit:
             hit, h = by_base(w, ix), '副題・番号を外して一致'
         if hit:
-            b = max(hit, key=lambda b: ((b.get('ac') or 0) + (b.get('br') or 0), vol(b)))
+            one = [x for x in hit if vol(x) == 1] or [x for x in hit if not (x.get('vs') or '').strip()]      # 巻の番号が無い本は全1巻とみなす
+            b = max(one, key=lambda b: (b.get('ac') or 0) + (b.get('br') or 0), default=None)      # 第1巻が複数あれば（特装版など）数の多い方
             rel = [vol(x) for x in hit if (x.get('d') or '') <= now.date().isoformat()]      # 発売済みの巻だけ
-            out[no] = {'n': max(max(rel), 1) if rel else 0, 't': b['t'], 'v': b.get('vs') or '', 'ac': b.get('ac') or 0, 'ar': b.get('ar'), 'br': b.get('br') or 0, 'asin': b.get('asin') or '', 'bid': b.get('bid') or ''}
+            out[no] = {'n': max(max(rel), 1) if rel else 0, 't': hit[0]['t'], 'v': '', 'ac': None, 'ar': None, 'br': None, 'asin': '', 'bid': ''}
+            if b:
+                out[no].update(t=b['t'], v=b.get('vs') or '', ac=b.get('ac') or 0, ar=b.get('ar'), br=b.get('br') or 0, asin=b.get('asin') or '', bid=b.get('bid') or '')
             how[h] += 1
     # 元のデータに無い本（ISBNの無い個人出版など）は books_manual.json に手で書く：{"題名": {"n": 巻数, "asin": …}}
     man = load('books_manual.json', {})
