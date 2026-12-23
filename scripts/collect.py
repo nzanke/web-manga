@@ -134,6 +134,8 @@ def ep_from_updates(ups):
 def details(limit=None):
     now = dt.datetime.now(JST)
     works, st = load('works.json', {}), load('state.json', {})
+    from hatena import add
+    urls = load('urls.json', {})
     redo = set(load('redo.json', []))             # 読み方を直したときに、もう一度読む作品
     fresh = updated_since(st['details'] - 7200) if st.get('details') and not limit else set()
     first, floor = load('first_seen.json', {}), load('config.json', {}).get('floor', 0)
@@ -149,6 +151,8 @@ def details(limit=None):
         if not d or not d['ups']:
             w['ups'] = w.get('ups', 0)
             continue
+        if n in urls:                    # はてなブックマークを数えるため、新しい話のURLを足す（初めての作品は hatena.py urls が集める）
+            add(urls, n, w, d['ups'])
         dates = [u['d'] for u in d['ups'] if u['d']]
         u = d['ups'][0]
         w.update(title=d['title'] or w['title'], author=d['author'], tags=d['tags'], ups=len(d['ups']),
@@ -170,6 +174,7 @@ def details(limit=None):
     save('works.json', works)
     if not limit or 'details' not in st:      # 次回は、ここより後に更新された作品を見直す
         st['details'] = int(now.timestamp()); save('state.json', st)
+    save('urls.json', urls)
     if redo and not limit:
         save('redo.json', [])
     print('作品ページ', len(todo), '話数が読めた/読めない', ok, flush=True)
