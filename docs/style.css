@@ -148,15 +148,11 @@ a.ep:hover{color:var(--accent)}
 .up,.bg,.ep,.st{font-variant-numeric:tabular-nums}
 .uh>*{font-size:11px;color:var(--headfg);text-align:center}
 @media (max-width:600px){
-  .ur,.uh{grid-template-columns:24px minmax(0,1fr) 50px 56px 38px}
-  .ur>*,.uh>*{padding:2px 4px}
-  .ur>:first-child,.uh>:first-child{padding:0 0 0 5px;grid-row:1/3}
-  .sb,.ep,.st,.ur>:first-child{grid-row:1/3;align-content:center}
-  .ur>:first-child{padding-top:0}
-  .sb{grid-column:2}.ep{grid-column:4}.st{grid-column:5}
-  .au{display:none}
-  .up{grid-column:3;grid-row:1;padding-bottom:0!important}
-  .bg{grid-column:3;grid-row:2;padding-top:0!important}
-  .up,.bg{line-height:17px}
+  /* スマホは1作品1行。作者と更新日は出さない */
+  .ur,.uh{grid-template-columns:24px minmax(0,1fr) 40px 54px 36px}
+  .ur>*,.uh>*{padding:4px 4px}
+  .ur>:first-child,.uh>:first-child{padding:6px 0 0 5px}
+  .au,.up{display:none}
+  .un{display:block;white-space:nowrap;line-height:18px}
   .ep{font-size:11px}
 }
