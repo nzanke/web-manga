@@ -122,8 +122,8 @@ def details(limit=None):
         w.update(title=d['title'] or w['title'], author=d['author'], tags=d['tags'], ups=len(d['ups']),
                  start=min(dates + [w['start']] if w.get('start') else dates), last=max(dates))
         l, src = ep_label(u['t']), 'a'
-        if not l and re.fullmatch(r'\d{1,3}(?:\.\d)?', u['t']):
-            l = f"第{u['t']}話"
+        if not l and re.fullmatch(r'\d{1,3}(?:\.\d|-[①-⑳\d])?', u['t']):     # 「11-①」のような表記
+            l = '第' + unicodedata.normalize('NFKC', u['t']) + '話'
         if not l:
             c = ok.setdefault(w['site'], [0, 0])
             if c[0] or c[1] < 4:          # 4回続けて読めないサイトは、その日はもう見に行かない

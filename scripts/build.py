@@ -44,6 +44,10 @@ def main():
         star, n, _, w = g[0]
         start = min(x[2] for x in g)
         start = max(start, conf['from'])
+        if not w.get('ep'):                    # 話数が読めないサイトなら、同じ作品を載せている別サイトの話数を使う
+            alt = max((x[3] for x in g if x[3].get('ep')), key=lambda x: x['last'], default=None)
+            if alt:
+                w = {**w, 'ep': alt['ep'], 'ep_url': alt['ep_url'], 'last': alt['last']}
         ep = re.sub(r'^(?=\d+(?:[.-]\d+)?話$)', '第', w.get('ep', ''))
         out.append({'t': w['title'], 'a': w.get('author', ''), 's': w['site_name'], 'q': season(start), 'b': start, 'l': w['last'],
                     'e': ep, 'c': w.get('ups', 0), 'n': star, 'u': w['url'], 'v': w.get('ep_url') or w['url'], 'g': w.get('tags', [])[:6],
