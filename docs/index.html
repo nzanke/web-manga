@@ -1,36 +1,25 @@
-<!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Web漫画 新連載一覧</title>
-<meta name="description" content="Web漫画の新連載を、始まった時期ごとに人気順で一覧にしたページ">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=BIZ+UDPGothic:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css?v=202612231639">
-</head>
-<body>
-<header>
-<h1>Web漫画 新連載一覧</h1>
-<nav id="seasons" aria-label="始まった時期"></nav>
-<div class="tools">
-<label>並び順<select id="sort"><option value="n">人気順</option><option value="b">始まりが新しい順</option><option value="l">更新が新しい順</option></select></label>
-<label>掲載サイト<select id="site"></select></label>
-<label class="find">検索<input id="q" type="search" placeholder="題名・作者・タグ"></label>
-</div>
-<p id="count" aria-live="polite"></p>
-</header>
+<title>Web漫画 新連載一覧</title><meta name="description" content="Web漫画の新連載を、始まった時期ごとに人気順で一覧にしたページ">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&display=swap&text=%21%22%23%24%25%26%27%28%29%2A%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"><link rel="stylesheet" href="style.css?v=202612231744"></head>
+<body><div class="wrap">
+<header class="head"><h1 class="sitename"><a href="./">Web漫画 新連載一覧</a></h1><nav class="seg" id="seg" aria-label="始まった時期"></nav></header>
 <main>
-<ol id="list"></ol>
-<button id="more" type="button" hidden>続きを表示</button>
+<div class="sbar"><input type="search" id="q" placeholder="題名・作者・タグで検索" aria-label="題名・作者・タグで検索">
+<button type="button" id="sitebtn" class="sitebtn" aria-expanded="false"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M1.5 3h13M4 8h8M6.5 13h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg><span>絞り込み</span><b id="sitelbl"></b></button></div>
+<div id="sitepanel" class="sitepanel" hidden></div>
+<div id="siterow" class="siterow" hidden></div>
+<div class="cbar"><p class="count" id="count" aria-live="polite"></p><button type="button" id="hidbtn" class="hidbtn" hidden></button><details class="about"><summary><span class="qi">?</span>このサイトについて</summary><div class="aboutbox"><p class="abh">このサイトについて</p>
+<p>Web漫画の新連載を、始まった時期（1〜3月＝冬、4〜6月＝春、7〜9月＝夏、10〜12月＝秋）ごとに並べた一覧です。題名を押すと作品のページ、話数を押すと最新話が開きます。</p>
+<p><b>人気</b>：Web漫画アンテナで作品をマイリストに入れている人の数（1週間以内に訪れた利用者が対象）。3人以上の作品を載せています。</p>
+<p><b>始まり</b>：Web漫画アンテナに登録された日か、更新履歴で最も古い日。2026年7月上旬より前の長い連載は推定で、数日ずれることがあります。別のサイトで先に連載していた作品は除いています。</p>
+<p><b>最新話</b>：話数がわからない作品は、確認できた更新の回数を出しています。</p>
+<p><b>×</b>：押した作品を一覧から隠します（この端末のブラウザだけに記録）。</p>
+</div></details></div>
+<div class="uh" aria-hidden="true"><span class="ud" id="dh">開始</span><span class="fav"></span><span class="sb">作品</span><span class="au">作者</span><span class="up">更新</span><span class="ep">最新話</span><span class="st">人気</span></div>
+<ul class="ulist" id="list"></ul>
+<button class="more" id="more" type="button" hidden>さらに表示</button>
 </main>
-<footer>
-<p>人気は、Web漫画アンテナで作品をマイリストに入れている人の数です（1週間以内に訪れた利用者が対象。3人以上の作品を掲載）。</p>
-<p>始まりは、Web漫画アンテナに登録された日か、更新履歴で最も古い日です。別のサイトで先に連載していた作品は除いています。</p>
-<p>話数がわからない作品は、確認できた更新の回数を出しています。</p>
-<p>出典：<a href="https://webcomics.jp/">Web漫画アンテナ</a>　<span id="at"></span></p>
-</footer>
-<script src="app.js?v=202612231639"></script>
-</body>
-</html>
+<footer class="site"><p>出典：<a href="https://webcomics.jp/">Web漫画アンテナ</a>。毎日2回、自動で更新しています。<span id="at"></span></p></footer>
+</div><script src="app.js?v=202612231744"></script></body></html>
