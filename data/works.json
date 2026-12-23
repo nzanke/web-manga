@@ -99,8 +99,8 @@
 "200279":{
 "author":"原作/穴澤空 漫画/笠木あき",
 "detail":"ganganonline/2445",
-"ep":"第1話",
-"ep_src":"s",
+"ep":"",
+"ep_src":"",
 "ep_url":"https://www.ganganonline.com/title/2445",
 "last":"2026-11-18",
 "seen":"2026-12-23",
@@ -1507,8 +1507,8 @@
 "200787":{
 "author":"九田こすも",
 "detail":"ganganonline/2451",
-"ep":"第1話",
-"ep_src":"s",
+"ep":"",
+"ep_src":"",
 "ep_url":"https://www.ganganonline.com/title/2451",
 "last":"2026-03-21",
 "seen":"2026-12-23",
@@ -3093,7 +3093,7 @@
 "201237":{
 "author":"漫画:おっweee 原作:夜分長文 キャラクター原案:ゆーにっと",
 "detail":"seiga/75827",
-"ep":"第12話",
+"ep":"第13話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/75827/new",
 "last":"2026-12-22",
@@ -3838,7 +3838,7 @@
 "201427":{
 "author":"都 チカ(漫画),ぺんぎん(原作)",
 "detail":"corona-ex/236305676501198",
-"ep":"第2巻",
+"ep":"第10話",
 "ep_src":"a",
 "ep_url":"https://to-corona-ex.com/comics/236305676501198",
 "last":"2026-11-15",
@@ -4591,8 +4591,8 @@
 "201608":{
 "author":"山本和音(著者)",
 "detail":"seiga/76469",
-"ep":"第十一話",
-"ep_src":"s",
+"ep":"",
+"ep_src":"",
 "ep_url":"https://manga.nicovideo.jp/comic/76469/new",
 "last":"2026-11-30",
 "seen":"2026-12-23",
@@ -4811,7 +4811,7 @@
 "ep":"第12話",
 "ep_src":"s",
 "ep_url":"https://www.ganganonline.com/title/2457",
-"last":"2026-12-22",
+"last":"2026-12-23",
 "seen":"2026-12-23",
 "site":"ganganonline",
 "site_name":"ガンガンONLINE",
@@ -5561,8 +5561,8 @@
 "201952":{
 "author":"すかいふぁーむ 細川 忠孝",
 "detail":"seiga/76292",
-"ep":"15話",
-"ep_src":"s",
+"ep":"",
+"ep_src":"",
 "ep_url":"https://manga.nicovideo.jp/comic/76292/new",
 "last":"2026-12-18",
 "seen":"2026-12-23",
@@ -5657,8 +5657,8 @@
 "201995":{
 "author":"八十八良(著者)",
 "detail":"seiga/76598",
-"ep":"第十一話",
-"ep_src":"s",
+"ep":"",
+"ep_src":"",
 "ep_url":"https://manga.nicovideo.jp/comic/76598/new",
 "last":"2026-12-07",
 "seen":"2026-12-23",
@@ -6122,8 +6122,8 @@
 "202114":{
 "author":"キナミブンタ(著者)",
 "detail":"seiga/76586",
-"ep":"第12夜",
-"ep_src":"s",
+"ep":"",
+"ep_src":"",
 "ep_url":"https://manga.nicovideo.jp/comic/76586/new",
 "last":"2026-11-18",
 "seen":"2026-12-23",
@@ -6181,7 +6181,7 @@
 "202133":{
 "author":"著者:つみきつき",
 "detail":"kirapo/ikemenjoshi",
-"ep":"第1話",
+"ep":"第7話",
 "ep_src":"s",
 "ep_url":"https://kirapo.jp/meteor/titles/ikemenjoshi",
 "last":"2026-12-02",
@@ -6329,7 +6329,7 @@
 "202225":{
 "author":"巳也Ur(作画) 天那光汰(原作)",
 "detail":"seiga/76575",
-"ep":"第2巻",
+"ep":"第12話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/76575/new",
 "last":"2026-12-21",
@@ -6504,9 +6504,9 @@
 "202254":{
 "author":"巳也Ur(作画) / 天那洸太(原作)",
 "detail":"comic-walker/KC_008417_S",
-"ep":"第2巻",
+"ep":"第12話",
 "ep_src":"a",
-"ep_url":"https://comic-walker.com/detail/KC_008417_S/episodes/KC_0084170001600011_E?episodeType=latest",
+"ep_url":"https://comic-walker.com/detail/KC_008417_S/episodes/KC_0084170001500021_E?episodeType=latest",
 "last":"2026-12-21",
 "seen":"2026-12-23",
 "site":"comic-walker",
@@ -6833,8 +6833,8 @@
 "202353":{
 "author":"ニノ前ヨウ(漫画) 浅葱(原作) くろでこ(キャラクター原案)",
 "detail":"seiga/76685",
-"ep":"第13羽",
-"ep_src":"s",
+"ep":"",
+"ep_src":"",
 "ep_url":"https://manga.nicovideo.jp/comic/76685/new",
 "last":"2026-12-21",
 "seen":"2026-12-23",
@@ -7999,9 +7999,9 @@
 "202718":{
 "author":"鴨野れな(漫画) / 小田ヒロ(原作) / 冨月一乃(キャラクター原案)",
 "detail":"comic-walker/KC_008386_S",
-"ep":"第1巻",
+"ep":"第5話",
 "ep_src":"a",
-"ep_url":"https://comic-walker.com/detail/KC_008386_S/episodes/KC_0083860000700011_E?episodeType=latest",
+"ep_url":"https://comic-walker.com/detail/KC_008386_S/episodes/KC_0083860000600041_E?episodeType=latest",
 "last":"2026-10-07",
 "seen":"2026-12-23",
 "site":"comic-walker",
@@ -8473,8 +8473,8 @@
 "202892":{
 "author":"うぱ西。(漫画) 木嶋隆太(原作) ふつー(キャラクター原案)",
 "detail":"seiga/76723",
-"ep":"第九章",
-"ep_src":"s",
+"ep":"",
+"ep_src":"",
 "ep_url":"https://manga.nicovideo.jp/comic/76723/new",
 "last":"2026-11-27",
 "seen":"2026-12-23",
@@ -8918,7 +8918,7 @@
 "203053":{
 "author":"杉浦次郎 向浦宏和",
 "detail":"seiga/76600",
-"ep":"第1話",
+"ep":"第6話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/76600/new",
 "last":"2026-12-07",
@@ -9423,7 +9423,7 @@
 "203175":{
 "author":"原作:マサイ 漫画:ウエダマサヒロ",
 "detail":"seiga/76928",
-"ep":"第11-1話",
+"ep":"第11話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/76928/new",
 "last":"2026-12-17",
@@ -9517,8 +9517,8 @@
 "203238":{
 "author":"橋野サル(漫画) 芝村裕吏(原作)",
 "detail":"seiga/76920",
-"ep":"第十話",
-"ep_src":"s",
+"ep":"",
+"ep_src":"",
 "ep_url":"https://manga.nicovideo.jp/comic/76920/new",
 "last":"2026-12-19",
 "seen":"2026-12-23",
@@ -10155,8 +10155,8 @@
 "203474":{
 "author":"天音ナツシロ(漫画) 赤月ヤモリ(原作) タカヤマトシアキ(キャラクターデザイン)",
 "detail":"seiga/76901",
-"ep":"第九章",
-"ep_src":"s",
+"ep":"",
+"ep_src":"",
 "ep_url":"https://manga.nicovideo.jp/comic/76901/new",
 "last":"2026-12-15",
 "seen":"2026-12-23",
@@ -10282,7 +10282,7 @@
 "203487":{
 "author":"著者:東条洛",
 "detail":"kirapo/keiyakuomega",
-"ep":"第1話",
+"ep":"Episode10",
 "ep_src":"s",
 "ep_url":"https://kirapo.jp/astir/titles/keiyakuomega",
 "last":"2026-12-08",
@@ -10417,8 +10417,8 @@
 "detail":"comicride/4071ee13a360b",
 "ep":"第8話",
 "ep_src":"a",
-"ep_url":"https://comicride.jp/episodes/5cba03007dc84",
-"last":"2026-12-18",
+"ep_url":"https://comicride.jp/episodes/638a01af341ac",
+"last":"2026-12-23",
 "seen":"2026-12-23",
 "site":"comicride",
 "site_name":"ライコミ",
@@ -11394,8 +11394,8 @@
 "203779":{
 "author":"匙田洋平",
 "detail":"seiga/76944",
-"ep":"1話",
-"ep_src":"s",
+"ep":"",
+"ep_src":"",
 "ep_url":"https://manga.nicovideo.jp/comic/76944/new",
 "last":"2026-10-12",
 "seen":"2026-12-23",
@@ -11474,7 +11474,7 @@
 "203835":{
 "author":"凪 武久朗",
 "detail":"seiga/77101",
-"ep":"第5-2話",
+"ep":"第5話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/77101/new",
 "last":"2026-11-23",
@@ -11743,8 +11743,8 @@
 "203897":{
 "author":"漫画/野口祥汰 原作/艇駆いいじ キャラクター原案/倉澤もこ",
 "detail":"seiga/77058",
-"ep":"chapter22",
-"ep_src":"s",
+"ep":"",
+"ep_src":"",
 "ep_url":"https://manga.nicovideo.jp/comic/77058/new",
 "last":"2026-12-15",
 "seen":"2026-12-23",
@@ -12147,7 +12147,7 @@
 "204068":{
 "author":"つくすん(著者)",
 "detail":"seiga/76992",
-"ep":"第1巻",
+"ep":"第2話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/76992/new",
 "last":"2026-09-25",
@@ -12830,7 +12830,7 @@
 "204286":{
 "author":"林哲也『まほない!!』個人連載中",
 "detail":"seiga/77240",
-"ep":"第006話",
+"ep":"第6話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/77240/new",
 "last":"2026-10-28",
@@ -13402,8 +13402,8 @@
 "204437":{
 "author":"青色ひよこ(あおいろひよこ)",
 "detail":"to-ti/https-to-ti-in-produ",
-"ep":"第1話",
-"ep_src":"s",
+"ep":"",
+"ep_src":"",
 "ep_url":"https://to-ti.in/product/https-to-ti-in-product-badgirl02",
 "last":"2026-07-03",
 "seen":"2026-12-23",
@@ -13611,7 +13611,7 @@
 "204474":{
 "author":"佐倉さくさく(著者)",
 "detail":"seiga/77184",
-"ep":"最終話",
+"ep":"第9話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/77184/new",
 "last":"2026-11-28",
@@ -13628,8 +13628,8 @@
 "204475":{
 "author":"原作:御城夏 作画:綿和わた",
 "detail":"seiga/77135",
-"ep":"第1話",
-"ep_src":"s",
+"ep":"",
+"ep_src":"",
 "ep_url":"https://manga.nicovideo.jp/comic/77135/new",
 "last":"2026-06-22",
 "seen":"2026-12-23",
@@ -13703,7 +13703,7 @@
 "204513":{
 "author":"漫画:トモリマル 原作:斎藤 正",
 "detail":"seiga/77006",
-"ep":"第11話",
+"ep":"第14話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/77006/new",
 "last":"2026-12-22",
@@ -13720,7 +13720,7 @@
 "204514":{
 "author":"漫画:鮭 原作:ケンノジ",
 "detail":"seiga/77005",
-"ep":"第1話",
+"ep":"第10話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/77005/new",
 "last":"2026-11-05",
@@ -15266,8 +15266,8 @@
 "205023":{
 "author":"岸本和葉 アオイシュン",
 "detail":"seiga/77075",
-"ep":"13話",
-"ep_src":"s",
+"ep":"",
+"ep_src":"",
 "ep_url":"https://manga.nicovideo.jp/comic/77075/new",
 "last":"2026-12-19",
 "seen":"2026-12-23",
@@ -16742,7 +16742,7 @@
 "205464":{
 "author":"蒼井万里",
 "detail":"seiga/77474",
-"ep":"最終話",
+"ep":"第8話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/77474/new",
 "last":"2026-12-23",
@@ -16759,7 +16759,7 @@
 "205468":{
 "author":"漫画=剛田ナギ 原作=絢乃 キャラ原案=天由",
 "detail":"seiga/77316",
-"ep":"第12話",
+"ep":"第13話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/77316/new",
 "last":"2026-12-03",
@@ -16894,8 +16894,8 @@
 "205513":{
 "author":"黒崎冬子(著者)",
 "detail":"seiga/77352",
-"ep":"#3",
-"ep_src":"s",
+"ep":"",
+"ep_src":"",
 "ep_url":"https://manga.nicovideo.jp/comic/77352/new",
 "last":"2026-04-10",
 "seen":"2026-12-23",
@@ -17061,8 +17061,8 @@
 "detail":"bigcomics/b2d93c671e2d6",
 "ep":"",
 "ep_src":"",
-"ep_url":"https://bigcomics.jp/episodes/3735abb9cb380",
-"last":"2026-10-22",
+"ep_url":"https://bigcomics.jp/episodes/0e838540e19ae",
+"last":"2026-12-23",
 "seen":"2026-12-23",
 "site":"bigcomics",
 "site_name":"ビッコミ",
@@ -17073,7 +17073,7 @@
 "漫画家・絵描き"
 ],
 "title":"ユメジエホン",
-"ups":7,
+"ups":8,
 "url":"https://bigcomics.jp/series/b2d93c671e2d6"
 },
 "205573":{
@@ -17535,8 +17535,8 @@
 "205683":{
 "author":"漫画/小畑チハル 原作/さとう キャラクター原案/匈歌ハトリ",
 "detail":"seiga/77199",
-"ep":"chapter13",
-"ep_src":"s",
+"ep":"",
+"ep_src":"",
 "ep_url":"https://manga.nicovideo.jp/comic/77199/new",
 "last":"2026-12-15",
 "seen":"2026-12-23",
@@ -17938,7 +17938,7 @@
 "205807":{
 "author":"四葉夕卜 北田ゆきと",
 "detail":"seiga/77254",
-"ep":"第12話",
+"ep":"第13話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/77254/new",
 "last":"2026-12-10",
@@ -17955,7 +17955,7 @@
 "205809":{
 "author":"すかいふぁーむ CHIHIRO 餅田やまと",
 "detail":"seiga/77252",
-"ep":"第43話",
+"ep":"第47話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/77252/new",
 "last":"2026-12-20",
@@ -18342,7 +18342,7 @@
 "205915":{
 "author":"漫画/そらモチ 原作/吉岡剛 キャラクター原案/くろぎり",
 "detail":"seiga/76922",
-"ep":"第9話",
+"ep":"第10話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/76922/new",
 "last":"2026-12-20",
@@ -18829,8 +18829,8 @@
 "206044":{
 "author":"荒井チェリー(著者)",
 "detail":"seiga/77559",
-"ep":"episode10",
-"ep_src":"s",
+"ep":"",
+"ep_src":"",
 "ep_url":"https://manga.nicovideo.jp/comic/77559/new",
 "last":"2026-12-22",
 "seen":"2026-12-23",
@@ -18967,10 +18967,10 @@
 "206097":{
 "author":"音久無",
 "detail":"hanayumeplus/cf6cff8a87b65",
-"ep":"第38話",
+"ep":"第39話",
 "ep_src":"a",
-"ep_url":"https://hanayume.com/episodes/d8e10fcc11cb4",
-"last":"2026-12-09",
+"ep_url":"https://hanayume.com/episodes/37dcd2e88ef20",
+"last":"2026-12-23",
 "seen":"2026-12-23",
 "site":"hanayumeplus",
 "site_name":"花とゆめ+",
@@ -19303,7 +19303,7 @@
 "206165":{
 "author":"漫画:ユリガオカ 原作:なすび",
 "detail":"seiga/77360",
-"ep":"第10話",
+"ep":"第12話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/77360/new",
 "last":"2026-12-23",
@@ -19425,7 +19425,7 @@
 "ep":"",
 "ep_src":"",
 "ep_url":"https://www.alphapolis.co.jp/manga/official/415000737",
-"last":"2026-11-25",
+"last":"2026-12-23",
 "seen":"2026-12-23",
 "site":"alphapolis",
 "site_name":"アルファポリス",
@@ -19433,14 +19433,14 @@
 "start":"2026-04-22",
 "tags":[],
 "title":"利用されるだけの人生にさよならを ―浮気された不遇令嬢ですが溺愛されて幸せになります―",
-"ups":7,
+"ups":8,
 "url":"https://www.alphapolis.co.jp/manga/official/415000737"
 },
 "206190":{
 "author":"ゆうきまさみ",
 "detail":"bigcomics/d42a483f34555",
-"ep":"第1巻",
-"ep_src":"a",
+"ep":"",
+"ep_src":"",
 "ep_url":"https://bigcomics.jp/episodes/e7acb9e84e630",
 "last":"2026-07-07",
 "seen":"2026-12-23",
@@ -20414,8 +20414,8 @@
 "206452":{
 "author":"エルド吉水(Eldo Yoshimizu)",
 "detail":"to-ti/ryukoinwahkong",
-"ep":"第1話",
-"ep_src":"s",
+"ep":"",
+"ep_src":"",
 "ep_url":"https://to-ti.in/product/ryukoinwahkong",
 "last":"2026-12-14",
 "seen":"2026-12-23",
@@ -21150,8 +21150,8 @@
 "206632":{
 "author":"日之影ソラ 只野野郎",
 "detail":"seiga/77322",
-"ep":"12話",
-"ep_src":"s",
+"ep":"",
+"ep_src":"",
 "ep_url":"https://manga.nicovideo.jp/comic/77322/new",
 "last":"2026-12-21",
 "seen":"2026-12-23",
@@ -21439,7 +21439,7 @@
 "206717":{
 "author":"原作/葉月双 漫画/クトウ ネーム構成/半次 キャラクター原案/TEDDY",
 "detail":"seiga/77625",
-"ep":"第16話",
+"ep":"第17話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/77625/new",
 "last":"2026-12-19",
@@ -22203,8 +22203,8 @@
 "206997":{
 "author":"鬼虫兵庫 むらたん",
 "detail":"seiga/77868",
-"ep":"#2-2",
-"ep_src":"s",
+"ep":"",
+"ep_src":"",
 "ep_url":"https://manga.nicovideo.jp/comic/77868/new",
 "last":"2026-10-23",
 "seen":"2026-12-23",
@@ -22220,7 +22220,7 @@
 "207000":{
 "author":"ヨシカ(漫画) 折口良乃(原作) ろうか(キャラクター原案)",
 "detail":"seiga/77633",
-"ep":"第1巻",
+"ep":"第5話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/77633/new",
 "last":"2026-11-28",
@@ -22378,9 +22378,9 @@
 "207024":{
 "author":"ヨシカ(漫画) / 折口良乃(原作) / ろうか(キャラクター原案)",
 "detail":"comic-walker/KC_008707_S",
-"ep":"第1巻",
+"ep":"第5話",
 "ep_src":"a",
-"ep_url":"https://comic-walker.com/detail/KC_008707_S/episodes/KC_0087070000800011_E?episodeType=latest",
+"ep_url":"https://comic-walker.com/detail/KC_008707_S/episodes/KC_0087070000700021_E?episodeType=latest",
 "last":"2026-11-28",
 "seen":"2026-12-23",
 "site":"comic-walker",
@@ -22735,7 +22735,7 @@
 "207136":{
 "author":"原作/相野仁 漫画/今 豊太郎 キャラクター原案/桑島 黎音",
 "detail":"seiga/77722",
-"ep":"第10話",
+"ep":"第11話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/77722/new",
 "last":"2026-12-07",
@@ -22909,8 +22909,8 @@
 "207443":{
 "author":"躯咲マドロミ(著)",
 "detail":"seiga/78450",
-"ep":"最終話",
-"ep_src":"s",
+"ep":"",
+"ep_src":"",
 "ep_url":"https://manga.nicovideo.jp/comic/78450/new",
 "last":"2026-10-07",
 "seen":"2026-12-23",
@@ -23010,8 +23010,8 @@
 "207632":{
 "author":"マチバリ(原作) 三村たけ(漫画)",
 "detail":"seiga/77770",
-"ep":"Ep.9-2",
-"ep_src":"s",
+"ep":"",
+"ep_src":"",
 "ep_url":"https://manga.nicovideo.jp/comic/77770/new",
 "last":"2026-12-23",
 "seen":"2026-12-23",
@@ -23349,7 +23349,7 @@
 "207697":{
 "author":"漫画:奈院ゆりえ 原作:マチバリ",
 "detail":"kirapo/watadeki",
-"ep":"第1話",
+"ep":"第3話",
 "ep_src":"s",
 "ep_url":"https://kirapo.jp/polaris/titles/watadeki",
 "last":"2026-11-26",
@@ -23997,7 +23997,7 @@
 "207873":{
 "author":"漫画/カネツキマサト 原作/さとう キャラクター原案/ひたきゆう",
 "detail":"seiga/77167",
-"ep":"第18話",
+"ep":"第19話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/77167/new",
 "last":"2026-12-17",
@@ -25476,7 +25476,7 @@
 "ep":"第7話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/78623/new",
-"last":"2026-12-08",
+"last":"2026-12-23",
 "seen":"2026-12-23",
 "site":"seiga",
 "site_name":"ニコニコ漫画",
@@ -25484,7 +25484,7 @@
 "start":"2026-05-26",
 "tags":[],
 "title":"ムラムラしてしまう呪いの妖刀と一緒に異世界へ迷い込んでしまった件 -元の世界へ帰るために奴隷を率いてハーレムパーティでダンジョン攻略します-",
-"ups":14,
+"ups":15,
 "url":"https://manga.nicovideo.jp/comic/78623"
 },
 "208284":{
@@ -25516,7 +25516,7 @@
 "208289":{
 "author":"山崎夏軌",
 "detail":"seiga/77693",
-"ep":"第11話",
+"ep":"第12話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/77693/new",
 "last":"2026-12-08",
@@ -27004,7 +27004,7 @@
 "209214":{
 "author":"原作:行雲流水 漫画:プラス20 キャラクター原案:桜イオン",
 "detail":"seiga/77595",
-"ep":"第12話",
+"ep":"第13話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/77595/new",
 "last":"2026-12-16",
@@ -28060,8 +28060,8 @@
 "209796":{
 "author":"こたつ(小龍)",
 "detail":"seiga/80251",
-"ep":"#113",
-"ep_src":"s",
+"ep":"",
+"ep_src":"",
 "ep_url":"https://manga.nicovideo.jp/comic/80251/new",
 "last":"2026-12-19",
 "seen":"2026-12-23",
@@ -28666,7 +28666,7 @@
 "209953":{
 "author":"まさきたま 佃煮",
 "detail":"seiga/77636",
-"ep":"19話",
+"ep":"第19話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/77636/new",
 "last":"2026-12-20",
@@ -29321,8 +29321,8 @@
 "210127":{
 "author":"原作:ika30 漫画:田中来田",
 "detail":"kirapo/itibangai",
-"ep":"第1話",
-"ep_src":"s",
+"ep":"",
+"ep_src":"",
 "ep_url":"https://kirapo.jp/meteor/titles/itibangai",
 "last":"2026-12-16",
 "seen":"2026-12-23",
@@ -29912,7 +29912,7 @@
 "210305":{
 "author":"原作:猫正宗 作画:穂尾ふくろ 構成:古峰るみ",
 "detail":"seiga/78524",
-"ep":"第9話",
+"ep":"第10話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/78524/new",
 "last":"2026-12-12",
@@ -33389,10 +33389,10 @@
 "211433":{
 "author":"漏不湯 (漫画) 三上テンセイ (原作)",
 "detail":"kimicomi/fec80529f576f",
-"ep":"第4話",
+"ep":"第5話",
 "ep_src":"a",
-"ep_url":"https://kimicomi.com/episodes/18e8246d5ca09",
-"last":"2026-11-18",
+"ep_url":"https://kimicomi.com/episodes/d71fb3400351f",
+"last":"2026-12-23",
 "seen":"2026-12-23",
 "site":"kimicomi",
 "site_name":"キミコミ",
@@ -33405,7 +33405,7 @@
 "エロ"
 ],
 "title":"逆転世界に流されて ～男が希少な異世界で生き抜くハーレムライフ～",
-"ups":4,
+"ups":5,
 "url":"https://kimicomi.com/series/fec80529f576f"
 },
 "211435":{
@@ -34224,7 +34224,7 @@
 "211697":{
 "author":"三倉ゆめ",
 "detail":"seiga/80236",
-"ep":"第48話",
+"ep":"第49話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/80236/new",
 "last":"2026-12-21",
@@ -35192,7 +35192,7 @@
 "212022":{
 "author":"じゅうあみ えの",
 "detail":"seiga/80893",
-"ep":"第15話",
+"ep":"第17話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/80893/new",
 "last":"2026-12-14",
@@ -36914,7 +36914,7 @@
 "212527":{
 "author":"漫画:光星影月 原作:おとら",
 "detail":"seiga/83515",
-"ep":"第8話",
+"ep":"第9話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/83515/new",
 "last":"2026-12-22",
@@ -37795,7 +37795,7 @@
 "212796":{
 "author":"猫子 朝日アオ",
 "detail":"seiga/82298",
-"ep":"第21話",
+"ep":"第23話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/82298/new",
 "last":"2026-12-23",
@@ -37921,7 +37921,7 @@
 "212902":{
 "author":"糸吉了一",
 "detail":"seiga/79138",
-"ep":"第1話",
+"ep":"第7話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/79138/new",
 "last":"2026-12-22",
@@ -38846,7 +38846,7 @@
 "213107":{
 "author":"じぃと",
 "detail":"seiga/84080",
-"ep":"第6-2話",
+"ep":"第6話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/84080/new",
 "last":"2026-12-23",
@@ -38863,7 +38863,7 @@
 "213108":{
 "author":"百井一途 毒沼",
 "detail":"seiga/84041",
-"ep":"第6-2話",
+"ep":"第6話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/84041/new",
 "last":"2026-12-23",
@@ -39493,7 +39493,7 @@
 "213237":{
 "author":"季野このき(著者) 中村ヒロ(原作) ゆがー(キャラクター原案)",
 "detail":"seiga/83759",
-"ep":"第1話",
+"ep":"第5話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/83759/new",
 "last":"2026-11-28",
@@ -41348,7 +41348,7 @@
 "213721":{
 "author":"青橋由高 HIMA 両角潤香",
 "detail":"seiga/84263",
-"ep":"第1話",
+"ep":"第4話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/84263/new",
 "last":"2026-09-02",
@@ -41365,7 +41365,7 @@
 "213722":{
 "author":"銀(原作) 大盛無量(漫画)",
 "detail":"seiga/84117",
-"ep":"第6話",
+"ep":"第7話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/84117/new",
 "last":"2026-12-23",
@@ -42387,7 +42387,7 @@
 "214019":{
 "author":"浅岡しゅく(原作) 堤りん(漫画)",
 "detail":"seiga/83740",
-"ep":"第6話",
+"ep":"第7話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/83740/new",
 "last":"2026-11-24",
@@ -43122,7 +43122,7 @@
 "214184":{
 "author":"駱駝(原作) 北斗すい(作画) こむぴ(キャラクターデザイン)",
 "detail":"seiga/84167",
-"ep":"第5話",
+"ep":"第6話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/84167/new",
 "last":"2026-12-08",
@@ -44337,8 +44337,8 @@
 "214515":{
 "author":"伝子れんぢ(漫画) 砂礫レキ(原作)",
 "detail":"seiga/84016",
-"ep":"第五話",
-"ep_src":"s",
+"ep":"",
+"ep_src":"",
 "ep_url":"https://manga.nicovideo.jp/comic/84016/new",
 "last":"2026-11-13",
 "seen":"2026-12-23",
@@ -46571,7 +46571,7 @@
 "215151":{
 "author":"漫画/ぽんず犬キメラ 原作/陽波ゆうい キャラクター原案/ギザン",
 "detail":"seiga/78554",
-"ep":"第6話",
+"ep":"第7話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/78554/new",
 "last":"2026-12-23",
@@ -47793,7 +47793,7 @@
 "215497":{
 "author":"原作・光永康則 漫画・saku",
 "detail":"seiga/84846",
-"ep":"第4話",
+"ep":"第5話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/84846/new",
 "last":"2026-12-23",
@@ -48452,7 +48452,7 @@
 "215631":{
 "author":"雪あられ(著者) フーツラ(原作) KILLY(キャラクター原案)",
 "detail":"seiga/84883",
-"ep":"第6-1話",
+"ep":"第6話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/84883/new",
 "last":"2026-12-18",
@@ -48838,7 +48838,7 @@
 "215715":{
 "author":"妹尾尻尾 千村羊",
 "detail":"seiga/85497",
-"ep":"第9話",
+"ep":"第10話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/85497/new",
 "last":"2026-12-20",
@@ -49232,10 +49232,10 @@
 "215804":{
 "author":"井戸正善 (原作) 芽蕗ハジメ (漫画) lack (キャラクター原案)",
 "detail":"comic-ryu/9a5094bbb81cd",
-"ep":"第3話",
+"ep":"第4話",
 "ep_src":"a",
-"ep_url":"https://comic-ryu.jp/episodes/c82487e398e8b",
-"last":"2026-12-19",
+"ep_url":"https://comic-ryu.jp/episodes/5c22df16a2c57",
+"last":"2026-12-23",
 "seen":"2026-12-23",
 "site":"comic-ryu",
 "site_name":"COMICリュウライブ",
@@ -49246,7 +49246,7 @@
 "続編・リバイバル"
 ],
 "title":"呼び出された殺戮者 ～凶刃再臨～",
-"ups":5,
+"ups":6,
 "url":"https://comic-ryu.jp/series/9a5094bbb81cd"
 },
 "215807":{
@@ -49540,7 +49540,7 @@
 "ep":"",
 "ep_src":"",
 "ep_url":"https://www.alphapolis.co.jp/manga/official/407000825",
-"last":"2026-11-25",
+"last":"2026-12-23",
 "seen":"2026-12-23",
 "site":"alphapolis",
 "site_name":"アルファポリス",
@@ -49550,7 +49550,7 @@
 "召喚"
 ],
 "title":"異世界召喚されて捨てられた僕が邪神であることを誰も知らない……たぶん。",
-"ups":3,
+"ups":4,
 "url":"https://www.alphapolis.co.jp/manga/official/407000825"
 },
 "215889":{
@@ -49559,7 +49559,7 @@
 "ep":"",
 "ep_src":"",
 "ep_url":"https://www.alphapolis.co.jp/manga/official/937000781",
-"last":"2026-11-25",
+"last":"2026-12-23",
 "seen":"2026-12-23",
 "site":"alphapolis",
 "site_name":"アルファポリス",
@@ -49567,7 +49567,7 @@
 "start":"2026-09-30",
 "tags":[],
 "title":"幼馴染みを優先する婚約者にはうんざりだ",
-"ups":3,
+"ups":4,
 "url":"https://www.alphapolis.co.jp/manga/official/937000781"
 },
 "215890":{
@@ -49672,8 +49672,8 @@
 "215920":{
 "author":"原作:湯葉 漫画:山森森木",
 "detail":"seiga/85039",
-"ep":"2話",
-"ep_src":"s",
+"ep":"",
+"ep_src":"",
 "ep_url":"https://manga.nicovideo.jp/comic/85039/new",
 "last":"2026-12-03",
 "seen":"2026-12-23",
@@ -50408,8 +50408,8 @@
 "216124":{
 "author":"夜分長文 太盛",
 "detail":"seiga/85616",
-"ep":"7話",
-"ep_src":"s",
+"ep":"",
+"ep_src":"",
 "ep_url":"https://manga.nicovideo.jp/comic/85616/new",
 "last":"2026-12-23",
 "seen":"2026-12-23",
@@ -51627,7 +51627,7 @@
 "216437":{
 "author":"森井暁正(原作) ほとむら(漫画)",
 "detail":"seiga/85574",
-"ep":"第7話",
+"ep":"第8話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/85574/new",
 "last":"2026-12-11",
@@ -51961,7 +51961,7 @@
 "216625":{
 "author":"原作/ケンノジ 漫画/はるまれ キャラクター原案/トモゼロ",
 "detail":"seiga/84158",
-"ep":"第6話",
+"ep":"第7話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/84158/new",
 "last":"2026-12-15",
@@ -52078,7 +52078,7 @@
 "216637":{
 "author":"原作:とーわ 漫画:中村べーた キャラクター原案:福きつね",
 "detail":"seiga/85046",
-"ep":"第7話",
+"ep":"第8話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/85046/new",
 "last":"2026-12-22",
@@ -52397,7 +52397,7 @@
 "216713":{
 "author":"田中火蛾",
 "detail":"seiga/85594",
-"ep":"第6話",
+"ep":"第7話",
 "ep_src":"s",
 "ep_url":"https://manga.nicovideo.jp/comic/85594/new",
 "last":"2026-12-15",
@@ -53336,10 +53336,10 @@
 "216986":{
 "author":"水龍敬 (原作) 別館 (作画)",
 "detail":"younganimal/c6df199c6c5fb",
-"ep":"第13話",
+"ep":"第14話",
 "ep_src":"a",
-"ep_url":"https://younganimal.com/episodes/06617d362e995",
-"last":"2026-12-16",
+"ep_url":"https://younganimal.com/episodes/66c5a84f7e7a4",
+"last":"2026-12-23",
 "seen":"2026-12-23",
 "site":"younganimal",
 "site_name":"ヤングアニマルWeb",
@@ -53347,7 +53347,7 @@
 "start":"2026-10-22",
 "tags":[],
 "title":"エロ装備を着せた仲間達と本当に冒険できますか?【タテヨミ】",
-"ups":11,
+"ups":12,
 "url":"https://younganimal.com/series/c6df199c6c5fb"
 },
 "216987":{
@@ -54223,8 +54223,8 @@
 "217230":{
 "author":"原作/あさづきゆう 漫画/崔トウヤ キャラクター原案/ぽぽるちゃ",
 "detail":"ganganonline/2723",
-"ep":"",
-"ep_src":"",
+"ep":"Episode4",
+"ep_src":"s",
 "ep_url":"https://www.ganganonline.com/title/2723",
 "last":"2026-12-22",
 "seen":"2026-12-23",
@@ -54297,7 +54297,7 @@
 "ep":"第4話",
 "ep_src":"s",
 "ep_url":"https://www.ganganonline.com/title/2726",
-"last":"2026-12-22",
+"last":"2026-12-23",
 "seen":"2026-12-23",
 "site":"ganganonline",
 "site_name":"ガンガンONLINE",
@@ -54563,7 +54563,7 @@
 "ep":"",
 "ep_src":"",
 "ep_url":"https://www.alphapolis.co.jp/manga/official/932000806",
-"last":"2026-11-25",
+"last":"2026-12-23",
 "seen":"2026-12-23",
 "site":"alphapolis",
 "site_name":"アルファポリス",
@@ -54575,7 +54575,7 @@
 "転生"
 ],
 "title":"悪役令嬢クリスティーナの矜持 婚約破棄、構いません",
-"ups":2,
+"ups":3,
 "url":"https://www.alphapolis.co.jp/manga/official/932000806"
 },
 "217281":{
@@ -55853,8 +55853,8 @@
 "217571":{
 "author":"といね 夜分長文",
 "detail":"seiga/86914",
-"ep":"6話",
-"ep_src":"s",
+"ep":"",
+"ep_src":"",
 "ep_url":"https://manga.nicovideo.jp/comic/86914/new",
 "last":"2026-12-17",
 "seen":"2026-12-23",
@@ -56940,7 +56940,7 @@
 "ep":"第3話",
 "ep_src":"s",
 "ep_url":"https://www.ganganonline.com/title/2750",
-"last":"2026-12-22",
+"last":"2026-12-23",
 "seen":"2026-12-23",
 "site":"ganganonline",
 "site_name":"ガンガンONLINE",
@@ -57252,8 +57252,8 @@
 "217974":{
 "author":"サイトウマド(著者)",
 "detail":"seiga/87045",
-"ep":"#1",
-"ep_src":"s",
+"ep":"",
+"ep_src":"",
 "ep_url":"https://manga.nicovideo.jp/comic/87045/new",
 "last":"2026-11-12",
 "seen":"2026-12-23",
@@ -60435,8 +60435,8 @@
 "219023":{
 "author":"すめうむ (漫画) オトメイト(アイディアファクトリー株式会社) (原作) 株式会社フロンティアワークス (原作) しち子 (ネーム構成)",
 "detail":"rimacomiplus/a3ebdec3adfaf",
-"ep":"第1巻",
-"ep_src":"a",
+"ep":"",
+"ep_src":"",
 "ep_url":"https://rimacomiplus.jp/digitalmargaret/episodes/bc46c5ef7585b",
 "last":"2026-12-01",
 "seen":"2026-12-23",
