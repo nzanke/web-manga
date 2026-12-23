@@ -138,7 +138,7 @@ footer.site{margin-top:20px;font-size:11px;color:var(--muted);border-top:1px sol
 .top .sitebtn b{background:var(--gold);color:var(--ongold)}
 /* このサイト用：罫線のある表（作品・作者・更新・開始・最新話・人気） */
 .ulist{border-bottom:0}
-.ur,.uh{display:grid;grid-template-columns:84px minmax(0,1fr) 180px 43px 40px 40px 38px 40px;gap:0;padding:0;align-items:stretch;border-bottom:1px solid var(--line)}
+.ur,.uh{display:grid;grid-template-columns:var(--cols);gap:0;padding:0;align-items:stretch;border-bottom:1px solid var(--line)}
 .ur>*,.uh>*{padding:2px 6px;border-left:1px solid var(--line);line-height:18px;min-width:0}
 .ur>:first-child,.uh>:first-child{border-left:0;padding:4px 0 0 6px}
 .uh{border:1px solid var(--line);border-bottom:0;background:var(--head);font-size:11px;color:var(--headfg);text-align:center}
@@ -156,10 +156,9 @@ a.ep:hover{color:var(--accent)}
   .top .cbar{margin-left:auto;gap:10px}
   .top .head{column-gap:8px}
   /* スマホは1作品1行。作者と更新日は出さない */
-  .ur,.uh{grid-template-columns:24px minmax(0,1fr) 41px 38px 34px}
+  .ur,.uh{}
   .ur>*,.uh>*{padding:4px 4px}
   .ur>:first-child,.uh>:first-child{padding:6px 0 0 5px}
-  .au,.up{display:none}
   .un{display:block;white-space:nowrap;line-height:18px}
   .ep{font-size:11px}
 }
@@ -181,8 +180,8 @@ a.ep:hover{color:var(--accent)}
   .cn0{line-height:16px;min-height:24px}
 }
 /* 数字の列（更新・開始・最新話・人気）：等幅の同じ書体・同じ大きさ・同じ色 */
-.ur .up,.ur .bg,.ur .ep,.ur .st,.ur .hb{font:11px/18px "BIZ UDGothic",monospace;color:var(--fg);text-align:right;padding-left:5px;padding-right:5px}
-.uh .up,.uh .bg,.uh .ep,.uh .st,.uh .hb{padding-left:0;padding-right:0;text-align:center}
+.ur .up,.ur .bg,.ur .ep,.ur .st,.ur .hb,.ur .bk,.ur .rt{font:11px/18px "BIZ UDGothic",monospace;color:var(--fg);text-align:right;padding-left:5px;padding-right:5px}
+.uh .up,.uh .bg,.uh .ep,.uh .st,.uh .hb,.uh .bk,.uh .rt{padding-left:0;padding-right:0;text-align:center}
 .ur .st.p3,.ur .st.p4{font-weight:700}
 .ur .st.p4{color:var(--onp4)}
 /* 話数：＋は右の余白に出し、数字の位置をずらさない */
@@ -195,8 +194,6 @@ a.ep:hover{color:var(--accent)}
 .uh .sn{padding:2px 0}
 @media (max-width:600px){.sn>span{display:none}.ur .sn{padding-left:5px}}
 .ur .hb.z{color:var(--muted)}
-/* スマホ：ふだんは人気だけ。はてブ順のときは人気の代わりにはてブを出す */
-@media (max-width:600px){.hb,.byh .st{display:none}.byh .hb{display:block}.uh .hb{letter-spacing:-.5px}}
 /* 見出しを押して並び替え：印は文字の下に置き、列の幅を使わない */
 .uh .hs{position:relative;margin:0;border:0;border-left:1px solid var(--line);border-radius:0;background:none;cursor:pointer;font-family:inherit;padding-top:1px;padding-bottom:6px;line-height:17px}
 .uh>*{align-content:center}
@@ -206,3 +203,11 @@ a.ep:hover{color:var(--accent)}
 .uh .hs.on::after{opacity:1}
 .uh .hs.asc::after{border:3px solid transparent;border-bottom-color:currentColor;border-top:0}
 @media (max-width:600px){.sitepanel .segc{flex-wrap:wrap}}
+/* 列のオンオフ */
+.x-au .au,.x-ep .ep,.x-up .up,.x-bg .bg,.x-st .st,.x-hb .hb,.x-bk .bk,.x-rt .rt{display:none}
+.ur a.bk{text-decoration:none}.ur a.bk:hover{color:var(--accent)}
+.uh .hb,.uh .bk{letter-spacing:-.5px}
+.colp{display:flex;flex-wrap:wrap;gap:2px 12px}
+.colp label{display:flex;gap:4px;align-items:center;font-size:12px;line-height:24px;cursor:pointer}
+.colp input{width:14px;height:14px;margin:0;accent-color:var(--main)}
+@media (min-width:601px){.sitepanel .segc{flex-wrap:wrap}}

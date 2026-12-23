@@ -44,6 +44,7 @@ def number(ep, ups):
 def main():
     works, first, reg = load('works.json', {}), load('first_seen.json', {}), load('registered.json', {})
     conf, hb = load('config.json', {}), load('hatena.json', {})
+    bk = load('books.json', {})
     n0 = min(map(int, reg))
     pts = sorted(conf['bounds'] + [[n0, reg[str(n0)]]])      # [[番号, 登録日], …]
 
@@ -79,10 +80,11 @@ def main():
             alt = max((x[3] for x in g if x[3].get('ep') and x[3]['last'] >= near), key=lambda x: x['last'], default=None)
             if alt:
                 w = {**w, 'ep': alt['ep'], 'ep_url': alt['ep_url'], 'last': alt['last']}
+        k = next((bk[str(x[1])] for x in g if str(x[1]) in bk), None)      # 単行本：[評価の数, ★, Amazon件数, 読書メーター登録数, 巻, ASIN]
         h = [hb[str(x[1])] for x in g if str(x[1]) in hb]      # 同じ作品を載せている全サイトの合計。未集計は None
         ep = number(w.get('ep', ''), w.get('ups', 0))
         out.append({'t': w['title'], 'a': w.get('author', ''), 's': w['site_name'], 'q': season(start), 'b': start, 'l': w['last'],
-                    'e': ep, 'n': star, 'h': sum(h) if h else None, 'u': w['url'], 'v': w.get('ep_url') or w['url'], 'g': w.get('tags', [])[:6],
+                    'e': ep, 'n': star, 'h': sum(h) if h else None, 'm': k and [k['ac'] + k['br'], k['ar'] if k['ac'] >= 10 else None, k['ac'], k['br'], k['v'], k['asin']], 'u': w['url'], 'v': w.get('ep_url') or w['url'], 'g': w.get('tags', [])[:6],
                     'o': [[x[3]['site_name'], x[3]['url']] for x in g[1:]]})
     out.sort(key=lambda x: (-x['n'], x['b']))
     qs = sorted({x['q'] for x in out}, reverse=True)
