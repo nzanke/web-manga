@@ -130,7 +130,7 @@ def ep_from_work(url):
     t = text(re.sub(r'(?s)<(script|style|head)[ >].*?</\1>', ' ', h or ''))
     t = re.sub(r'第\s*[0-9０-９]+\s*話(?:を|から)読む', ' ', t)      # 「第1話を読む」ボタンは最新話ではない
     pat = r'第\s*[0-9０-９]+(?:[.．\-－][0-9０-９]+)?\s*話|Episode\s*[0-9]+'
-    if 'manga.nicovideo.jp' in url:                    # 古い順に並ぶので、いちばん大きい話数
+    if 'manga.nicovideo.jp' in url or 'manga-park.com' in url:                    # 古い順に並ぶので、いちばん大きい話数
         n = [int(unicodedata.normalize('NFKC', re.search(r'[0-9０-９]+', x)[0])) for x in re.findall(pat, t)]
         return f'第{max(n)}話' if n and max(n) > 1 else ''
     t = t.split('公開終了した話は')[0]                  # ガンガンONLINE：この後ろに残るのは第1話だけ

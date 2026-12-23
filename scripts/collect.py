@@ -100,6 +100,37 @@ def updated_since(since):
     return out
 
 
+def ep_num(l):
+    m = re.search(r'\d+(?:[-.]\d+)?', l)
+    if m:
+        a = re.split('[-.]', m[0])
+        return (int(a[0]), int(a[1]) if len(a) > 1 else 0)
+    m = re.search('第([一二三四五六七八九十百]+)', l)
+    if m:
+        from build import kan
+        return (kan(m[1]), 0)
+    return (0, 0)
+
+
+def ep_from_updates(ups):
+    """更新の履歴から最新話を読む。過去の話の再公開に惑わされないよう、いちばん大きい話数を採る"""
+    L = []
+    for i, v in enumerate(ups):
+        l = ep_label(v['t'])
+        if not l and re.fullmatch(r'\d{1,3}(?:\.\d|-[①-⑳\d])?', v['t']):     # 「11-①」のような表記
+            l = '第' + unicodedata.normalize('NFKC', v['t']) + '話'
+        if l and not l.endswith('巻'):       # 単行本の発売告知は話数ではない
+            L.append((ep_num(l), -i, l, v))
+    if not L:
+        return '', '', None
+    if L[0][1] == 0 and L[0][2].startswith(('最終', 'エピローグ')):
+        return L[0][2], 'a', L[0][3]
+    n, _, l, v = max(L, key=lambda x: x[:2])
+    if len(ups) >= 6 and len(L) <= 3 and n[0] <= 3:      # ほとんどが「更新」だけで、古い話の番号しか無い
+        return '', 'skip', None
+    return l, 'a', v
+
+
 def details(limit=None):
     now = dt.datetime.now(JST)
     works, st = load('works.json', {}), load('state.json', {})
@@ -122,21 +153,17 @@ def details(limit=None):
         u = d['ups'][0]
         w.update(title=d['title'] or w['title'], author=d['author'], tags=d['tags'], ups=len(d['ups']),
                  start=min(dates + [w['start']] if w.get('start') else dates), last=max(dates))
-        # 単行本の発売告知などは飛ばし、直近3件のうち話数のある更新を使う
-        for v in d['ups'][:3]:
-            l, src = ep_label(v['t']), 'a'
-            if l and not l.endswith('巻'):
-                u = v
-                break
-            l = ''
-        if not l and re.fullmatch(r'\d{1,3}(?:\.\d|-[①-⑳\d])?', u['t']):     # 「11-①」のような表記
-            l = '第' + unicodedata.normalize('NFKC', u['t']) + '話'
-        if not l:
+        l, src, v = ep_from_updates(d['ups'])
+        if v:
+            u = v
+        if not l and src != 'skip':
             c = ok.setdefault(w['site'], [0, 0])
             if c[0] or c[1] < 4:          # 4回続けて読めないサイトは、その日はもう見に行かない
                 l = ep_from_site(u['u'], w['title'])[0] if u['u'].startswith('http') and 'nicovideo' not in w['url'] else ep_from_work(w['url'])
                 src = 's'
                 c[0 if l else 1] += 1
+                if l.startswith(('読切', '読み切り')) and len(d['ups']) >= 4:      # 何度も更新されているなら読切ではない
+                    l = ''
         w.update(ep=l, ep_src=src if l else '', ep_url=u['u'] if u['u'].startswith('http') else w['url'])
         if i % 50 == 0:
             save('works.json', works); print(i, '/', len(todo), flush=True)
