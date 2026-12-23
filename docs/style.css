@@ -190,3 +190,5 @@ a.ep:hover{color:var(--accent)}
 .es{display:inline-block}
 .en{display:inline-block;width:3ch;text-align:right}
 .ex{position:absolute;right:0;width:1ch}
+.au.ml{white-space:normal}
+.au.ml>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--n);overflow:hidden;overflow-wrap:anywhere}

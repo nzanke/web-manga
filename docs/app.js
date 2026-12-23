@@ -52,13 +52,18 @@ function row(w){
  const sb=el('span','sb'),ln=el('span','ln'),t=link('un',w.u,w.t);
  t.title=`${w.t}（${w.s}）\n${w.a}\n${w.b} 開始・${w.l} 更新${w.g.length?'\n'+w.g.join('・'):''}`;
  ln.append(t);sb.append(ln);
- const a=el('span','au',w.a);a.title=w.a;
+ const a=el('span','au');a.append(el('span','',w.a));a.title=w.a;
  const e=link('ep',w.v,''),k=/^(\d+)(.*)$/.exec(w.e);
  if(k)e.append(el('span','es','♯'),el('span','en',k[1]),el('span','ex',k[2]==='+'?'+':''));else e.append(w.e);
  e.title=`最新話 ${k?'♯':''}${w.e} を開く（${w.l} 更新）`;
  const n=el('span','st p'+[50,150,300,500].filter(x=>w.n>=x).length,w.n),c=document.createElement('span');n.title='マイリストに入れている人の数';c.append(i);
  const u=el('span','up',ago(w.l)),g=el('span','bg',md(w.b));u.title=`${w.l} 更新`;g.title=`${w.b} 開始`;
  li.append(c,sb,a,u,g,e,n);return li}
+// PC：作者を題名と同じ行数まで折り返す（題名が1行なら1行のまま）
+function fit(){
+ const R=[...document.querySelectorAll('.ur')].map(r=>[r.querySelector('.au'),Math.round(r.querySelector('.un').getBoundingClientRect().height/18)]);
+ R.forEach(([a,n])=>{a.classList.toggle('ml',n>1);a.style.setProperty('--n',n)})}
+let ft;addEventListener('resize',()=>{clearTimeout(ft);ft=setTimeout(fit,150)});document.fonts?.ready.then(fit);
 function draw(){
  head();
  const all=inQ(S.q),f=nk(S.find).split(/\s+/).filter(Boolean);
@@ -66,7 +71,7 @@ function draw(){
  const L=M;
  if(S.sort!=='n')L.sort((a,b)=>b[S.sort].localeCompare(a[S.sort])||b.n-a.n);
  $('count').textContent=(L.length<all.length?L.length.toLocaleString()+' / ':'')+all.length.toLocaleString()+'作品';
- $('list').replaceChildren(...L.slice(0,S.max).map(row));$('more').hidden=L.length<=S.max;
+ $('list').replaceChildren(...L.slice(0,S.max).map(row));$('more').hidden=L.length<=S.max;fit();
  const u=new URLSearchParams({q:S.q});if(S.sort!=='n')u.set('sort',S.sort);if(S.sel.size)u.set('site',[...S.sel].join('|'));history.replaceState(null,'','#'+u)}
 $('q').oninput=e=>go({find:e.target.value});
 $('sitebtn').onclick=()=>{const o=$('sitepanel').hidden;$('sitepanel').hidden=!o;$('sitebtn').setAttribute('aria-expanded',o)};
