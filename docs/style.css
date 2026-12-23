@@ -1,7 +1,7 @@
 /* 部品の形はアニメニュース検索（nzanke/anime-news-all）と同じ。配色と表はこのサイト用 */
-/* 配色：地＝生成り、主役＝深緑、差し色＝山吹（選択中のタブだけ）。人気は深緑の濃淡 */
+/* 配色：地＝生成り、主役＝深緑、差し色＝山吹（選択中のタブと、人気の濃淡） */
 :root{color-scheme:light;
-  --main:#143c33;--onmain:#fffaf0;--onmain2:#c9dbd0;--mainline:#4f7a6c;--gold:#e5ab35;--ongold:#2a1d00;--bg:#f5efe1;--box:#fffdf8;--pale:#f8f3e7;--tab:#fffdf8;--line:#cdc1a6;--fg:#26241e;--muted:#6a6352;--accent:#0d5c49;--read:#716a56;--hot:#143c33;--head:#dde3d2;--headfg:#143c33;--on:#143c33;--onfg:#fffaf0;--onn:#c9dbd0;--hotbg:#fbe4d8;--p1:#e6ecdc;--p2:#c9d9c3;--p3:#94b8a0;--p4:#1f5a4b;--onp4:#fff;
+  --main:#143c33;--onmain:#fffaf0;--onmain2:#c9dbd0;--mainline:#4f7a6c;--gold:#e5ab35;--ongold:#2a1d00;--bg:#f5efe1;--box:#fffdf8;--pale:#f8f3e7;--tab:#fffdf8;--line:#cdc1a6;--fg:#26241e;--muted:#6a6352;--accent:#0d5c49;--read:#716a56;--hot:#143c33;--head:#dde3d2;--headfg:#143c33;--on:#143c33;--onfg:#fffaf0;--onn:#c9dbd0;--hotbg:#fbe4d8;--p1:#fbf0d4;--p2:#f7e1aa;--p3:#f0cb76;--p4:#e5ab35;--onp4:#2a1d00;
   --title:"Tahoma","Arial",sans-serif;
   --sans:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif}
 *{box-sizing:border-box}
