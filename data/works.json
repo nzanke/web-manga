@@ -1494,8 +1494,8 @@
 "detail":"gardo/2551460909967440804",
 "ep":"第10話",
 "ep_src":"a",
-"ep_url":"https://comic-gardo.com/episode/12207421984444105890",
-"last":"2026-12-16",
+"ep_url":"https://comic-gardo.com/episode/12207421984544858716",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"gardo",
 "site_name":"コミックガルド",
@@ -2274,10 +2274,10 @@
 "200998":{
 "author":"天坂つばさ/大庭下門/みきさい",
 "detail":"comic-days/2551460909909544363",
-"ep":"第12話",
-"ep_src":"s",
-"ep_url":"https://comic-days.com/episode/12207421984182692791",
-"last":"2026-12-23",
+"ep":"",
+"ep_src":"",
+"ep_url":"https://comic-days.com/episode/12207421984182692794",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"comic-days",
 "site_name":"コミックDAYS",
@@ -3968,7 +3968,7 @@
 "ep":"",
 "ep_src":"",
 "ep_url":"https://comic.pixiv.net/works/12696",
-"last":"2026-12-23",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"pixiv-comic",
 "site_name":"pixivコミック",
@@ -4243,10 +4243,10 @@
 "201459":{
 "author":"アルト 絵本奈央",
 "detail":"ynjn/27600",
-"ep":"Episode.10",
+"ep":"Episode.11",
 "ep_src":"a",
 "ep_url":"https://ynjn.jp/title/27600",
-"last":"2026-12-12",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"ynjn",
 "site_name":"ヤンジャン+",
@@ -5400,7 +5400,7 @@
 "ep":"第8話",
 "ep_src":"a",
 "ep_url":"https://to-corona-ex.com/comics/236306796413135",
-"last":"2026-12-23",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"corona-ex",
 "site_name":"コロナEX",
@@ -5410,7 +5410,7 @@
 "ラブコメ"
 ],
 "title":"学校で有名な三大美少女の憧れは、人気モデルの“女装”した俺らしい@COMIC",
-"ups":11,
+"ups":12,
 "url":"https://to-corona-ex.com/comics/236306796413135"
 },
 "201766":{
@@ -7342,8 +7342,8 @@
 "detail":"comicride/a7c433d3ae88a",
 "ep":"第10話",
 "ep_src":"a",
-"ep_url":"https://comicride.jp/episodes/47bb13a735f2b",
-"last":"2026-12-11",
+"ep_url":"https://comicride.jp/episodes/277e5684b199c",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"comicride",
 "site_name":"ライコミ",
@@ -8073,7 +8073,7 @@
 "ep":"22話",
 "ep_src":"a",
 "ep_url":"https://ynjn.jp/title/29335",
-"last":"2026-12-16",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"ynjn",
 "site_name":"ヤンジャン+",
@@ -9329,10 +9329,10 @@
 "202909":{
 "author":"しゃろん。(著者)",
 "detail":"comic-walker/KC_008415_S",
-"ep":"第21話",
+"ep":"第22話",
 "ep_src":"a",
-"ep_url":"https://comic-walker.com/detail/KC_008415_S/episodes/KC_0084150002500011_E?episodeType=latest",
-"last":"2026-07-10",
+"ep_url":"https://comic-walker.com/detail/KC_008415_S/episodes/KC_0084150001800011_E?episodeType=latest",
+"last":"2026-12-30",
 "seen":"2026-12-27",
 "site":"comic-walker",
 "site_name":"カドコミ",
@@ -11417,10 +11417,10 @@
 "203516":{
 "author":"三木なずな,田村拓也",
 "detail":"yanmaga/E795B0E4B896E7958CE587BAE7A8BC",
-"ep":"第40話",
+"ep":"第41話",
 "ep_src":"a",
-"ep_url":"https://yanmaga.jp/comics/%E7%95%B0%E4%B8%96%E7%95%8C%E5%87%BA%E7%A8%BC%E3%81%8E%E5%B9%B4%E5%8F%8E%E4%B8%80%E5%85%86%E5%86%86%E3%82%92%E6%8C%81%E3%81%A1%E5%B8%B0%E3%82%8B%E7%B0%A1%E5%8D%98%E3%81%AA%E3%81%8A%E4%BB%95%E4%BA%8B/b789ae0e432bb5cd2a003bef4e0a3048",
-"last":"2026-12-23",
+"ep_url":"https://yanmaga.jp/comics/%E7%95%B0%E4%B8%96%E7%95%8C%E5%87%BA%E7%A8%BC%E3%81%8E%E5%B9%B4%E5%8F%8E%E4%B8%80%E5%85%86%E5%86%86%E3%82%92%E6%8C%81%E3%81%A1%E5%B8%B0%E3%82%8B%E7%B0%A1%E5%8D%98%E3%81%AA%E3%81%8A%E4%BB%95%E4%BA%8B/7765894fddf820befc9f0ba165a18bbc",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"yanmaga",
 "site_name":"ヤンマガWeb",
@@ -15376,8 +15376,8 @@
 "detail":"comic-walker/KC_008547_S",
 "ep":"第8幕",
 "ep_src":"a",
-"ep_url":"https://comic-walker.com/detail/KC_008547_S/episodes/KC_0085470001000011_E?episodeType=latest",
-"last":"2026-12-23",
+"ep_url":"https://comic-walker.com/detail/KC_008547_S/episodes/KC_0085470001000021_E?episodeType=latest",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"comic-walker",
 "site_name":"カドコミ",
@@ -18222,8 +18222,8 @@
 "detail":"comic-walker/KC_008633_S",
 "ep":"第15話",
 "ep_src":"a",
-"ep_url":"https://comic-walker.com/detail/KC_008633_S/episodes/KC_0086330001800011_E?episodeType=latest",
-"last":"2026-12-16",
+"ep_url":"https://comic-walker.com/detail/KC_008633_S/episodes/KC_0086330001800021_E?episodeType=latest",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"comic-walker",
 "site_name":"カドコミ",
@@ -21093,8 +21093,8 @@
 "detail":"hanayumeplus/794d51655a588",
 "ep":"episode.10",
 "ep_src":"a",
-"ep_url":"https://hanayume.com/episodes/82bfb6f7d9a2e",
-"last":"2026-12-25",
+"ep_url":"https://hanayume.com/episodes/33e6bb1b18069",
+"last":"2026-12-30",
 "seen":"2026-12-23",
 "site":"hanayumeplus",
 "site_name":"花とゆめ+",
@@ -21283,8 +21283,8 @@
 "detail":"comic-walker/KC_008661_S",
 "ep":"第20話",
 "ep_src":"a",
-"ep_url":"https://comic-walker.com/detail/KC_008661_S/episodes/KC_0086610002100021_E?episodeType=latest",
-"last":"2026-12-23",
+"ep_url":"https://comic-walker.com/detail/KC_008661_S/episodes/KC_0086610002100031_E?episodeType=latest",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"comic-walker",
 "site_name":"カドコミ",
@@ -22879,10 +22879,10 @@
 "206526":{
 "author":"ひうち棚(著者)",
 "detail":"comic-walker/KC_008656_S",
-"ep":"第8話",
+"ep":"第9話",
 "ep_src":"a",
-"ep_url":"https://comic-walker.com/detail/KC_008656_S/episodes/KC_0086560000900011_E?episodeType=latest",
-"last":"2026-11-25",
+"ep_url":"https://comic-walker.com/detail/KC_008656_S/episodes/KC_0086560001000011_E?episodeType=latest",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"comic-walker",
 "site_name":"カドコミ",
@@ -22890,7 +22890,7 @@
 "start":"2026-04-29",
 "tags":[],
 "title":"見てないと しょうちしないよ",
-"ups":8,
+"ups":9,
 "url":"https://comic-walker.com/detail/KC_008656_S"
 },
 "206527":{
@@ -29657,10 +29657,10 @@
 "209223":{
 "author":"縞野やえ",
 "detail":"comic-days/12207421983540379278",
-"ep":"第15話",
+"ep":"第16話",
 "ep_src":"s",
-"ep_url":"https://comic-days.com/episode/12207421983540379327",
-"last":"2026-12-16",
+"ep_url":"https://comic-days.com/episode/12207421983540379332",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"comic-days",
 "site_name":"コミックDAYS",
@@ -30768,10 +30768,10 @@
 "209794":{
 "author":"知念実希人(原作) / 蓮井きよ(漫画)",
 "detail":"comic-walker/KC_012370_S",
-"ep":"第6話",
+"ep":"第7話",
 "ep_src":"a",
-"ep_url":"https://comic-walker.com/detail/KC_012370_S/episodes/KC_0123700000700021_E?episodeType=latest",
-"last":"2026-12-09",
+"ep_url":"https://comic-walker.com/detail/KC_012370_S/episodes/KC_0123700000800011_E?episodeType=latest",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"comic-walker",
 "site_name":"カドコミ",
@@ -30779,7 +30779,7 @@
 "start":"2026-06-10",
 "tags":[],
 "title":"プロメテウス大戦",
-"ups":14,
+"ups":15,
 "url":"https://comic-walker.com/detail/KC_012370_S"
 },
 "209796":{
@@ -31824,10 +31824,10 @@
 "210070":{
 "author":"もんぷち",
 "detail":"namicomic/dfcda458dc541",
-"ep":"第53話",
+"ep":"第54話",
 "ep_src":"a",
-"ep_url":"https://namicomic.jp/episodes/51c8155e50312",
-"last":"2026-12-24",
+"ep_url":"https://namicomic.jp/episodes/12c590640ea5a",
+"last":"2026-12-30",
 "seen":"2026-12-26",
 "site":"namicomic",
 "site_name":"なみコミ",
@@ -33398,10 +33398,10 @@
 "210467":{
 "author":"蛭塚都",
 "detail":"comic-days/12207421983540374845",
-"ep":"第25話",
+"ep":"第26話",
 "ep_src":"s",
-"ep_url":"https://comic-days.com/episode/12207421983540374931",
-"last":"2026-12-23",
+"ep_url":"https://comic-days.com/episode/12207421983540374934",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"comic-days",
 "site_name":"コミックDAYS",
@@ -34995,8 +34995,8 @@
 "detail":"comic-walker/KC_012726_S",
 "ep":"第6話",
 "ep_src":"a",
-"ep_url":"https://comic-walker.com/detail/KC_012726_S/episodes/KC_0127260000800011_E?episodeType=latest",
-"last":"2026-12-16",
+"ep_url":"https://comic-walker.com/detail/KC_012726_S/episodes/KC_0127260000800021_E?episodeType=latest",
+"last":"2026-12-30",
 "seen":"2026-12-28",
 "site":"comic-walker",
 "site_name":"カドコミ",
@@ -35004,7 +35004,7 @@
 "start":"2026-07-01",
 "tags":[],
 "title":"シンデレラな義弟と逃げられない私",
-"ups":10,
+"ups":11,
 "url":"https://comic-walker.com/detail/KC_012726_S"
 },
 "210968":{
@@ -37729,10 +37729,10 @@
 "211707":{
 "author":"佐久間長寿",
 "detail":"comic-days/12207421983770038900",
-"ep":"第7話",
-"ep_src":"s",
-"ep_url":"https://comic-days.com/episode/12207421983770038953",
-"last":"2026-12-16",
+"ep":"",
+"ep_src":"",
+"ep_url":"https://comic-days.com/episode/12207421984597563278",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"comic-days",
 "site_name":"コミックDAYS",
@@ -37740,7 +37740,7 @@
 "start":"2026-07-15",
 "tags":[],
 "title":"狼男と恋する田中の話",
-"ups":12,
+"ups":13,
 "url":"https://comic-days.com/episode/12207421983770038900"
 },
 "211708":{
@@ -38709,10 +38709,10 @@
 "212027":{
 "author":"yamasann(漫画),ウィン(原作)",
 "detail":"corona-ex/264025185534182",
-"ep":"第8話",
+"ep":"第9話",
 "ep_src":"a",
 "ep_url":"https://to-corona-ex.com/comics/264025185534182",
-"last":"2026-12-09",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"corona-ex",
 "site_name":"コロナEX",
@@ -38723,7 +38723,7 @@
 "魔法使い"
 ],
 "title":"七彩の魔術師～捨てられた少女は二度目の人生を妖精と歩む～@COMIC",
-"ups":10,
+"ups":11,
 "url":"https://to-corona-ex.com/comics/264025185534182"
 },
 "212034":{
@@ -41988,7 +41988,7 @@
 "ep":"",
 "ep_src":"",
 "ep_url":"https://comic.pixiv.net/works/13507",
-"last":"2026-12-23",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"pixiv-comic",
 "site_name":"pixivコミック",
@@ -42004,8 +42004,8 @@
 "detail":"comic-walker/KC_019425_S",
 "ep":"第6話",
 "ep_src":"a",
-"ep_url":"https://comic-walker.com/detail/KC_019425_S/episodes/KC_0194250001000021_E?episodeType=latest",
-"last":"2026-12-23",
+"ep_url":"https://comic-walker.com/detail/KC_019425_S/episodes/KC_0194250001000031_E?episodeType=latest",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"comic-walker",
 "site_name":"カドコミ",
@@ -47793,8 +47793,8 @@
 "detail":"younganimal/cded52d3dfcd3",
 "ep":"第6話",
 "ep_src":"a",
-"ep_url":"https://younganimal.com/episodes/3d540b1ad3991",
-"last":"2026-12-15",
+"ep_url":"https://younganimal.com/episodes/86232d16ff0c1",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"younganimal",
 "site_name":"ヤングアニマルWeb",
@@ -47802,7 +47802,7 @@
 "start":"2026-08-30",
 "tags":[],
 "title":"本の虫令嬢は幼馴染に夢中な婚約者に愛想を尽かす",
-"ups":10,
+"ups":11,
 "url":"https://younganimal.com/series/cded52d3dfcd3"
 },
 "214266":{
@@ -48350,7 +48350,7 @@
 "ep":"",
 "ep_src":"",
 "ep_url":"https://comic.pixiv.net/works/13636",
-"last":"2026-12-23",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"pixiv-comic",
 "site_name":"pixivコミック",
@@ -48464,10 +48464,10 @@
 "214458":{
 "author":"えぬつー(漫画),七菜なな(原作)",
 "detail":"corona-ex/270430587289839",
-"ep":"第22話",
+"ep":"第23話",
 "ep_src":"a",
 "ep_url":"https://to-corona-ex.com/comics/270430587289839",
-"last":"2026-12-23",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"corona-ex",
 "site_name":"コロナEX",
@@ -49586,7 +49586,7 @@
 "ep":"",
 "ep_src":"",
 "ep_url":"https://comic.pixiv.net/works/13690",
-"last":"2026-12-23",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"pixiv-comic",
 "site_name":"pixivコミック",
@@ -50683,8 +50683,8 @@
 "detail":"comic-walker/KC_020119_S",
 "ep":"",
 "ep_src":"",
-"ep_url":"https://comic-walker.com/detail/KC_020119_S/episodes/KC_0201190002600011_E?episodeType=latest",
-"last":"2026-12-27",
+"ep_url":"https://comic-walker.com/detail/KC_020119_S/episodes/KC_0201190002600021_E?episodeType=latest",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"comic-walker",
 "site_name":"カドコミ",
@@ -51222,7 +51222,7 @@
 "ep":"",
 "ep_src":"",
 "ep_url":"https://comic.pixiv.net/works/13732",
-"last":"2026-12-23",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"pixiv-comic",
 "site_name":"pixivコミック",
@@ -52683,7 +52683,7 @@
 "ep":"",
 "ep_src":"",
 "ep_url":"https://comic.pixiv.net/works/13748",
-"last":"2026-12-23",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"pixiv-comic",
 "site_name":"pixivコミック",
@@ -54330,10 +54330,10 @@
 "215873":{
 "author":"ナタココ(著者)",
 "detail":"comic-walker/KC_019826_S",
-"ep":"第4話",
+"ep":"第5話",
 "ep_src":"a",
-"ep_url":"https://comic-walker.com/detail/KC_019826_S/episodes/KC_0198260000500041_E?episodeType=latest",
-"last":"2026-12-23",
+"ep_url":"https://comic-walker.com/detail/KC_019826_S/episodes/KC_0198260000600011_E?episodeType=latest",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"comic-walker",
 "site_name":"カドコミ",
@@ -54344,7 +54344,7 @@
 "乙女ゲーム"
 ],
 "title":"ヤンデレ化した乙女ゲーの攻略対象たちは、激重愛で聖女の私を逃さない",
-"ups":13,
+"ups":14,
 "url":"https://comic-walker.com/detail/KC_019826_S"
 },
 "215888":{
@@ -55939,7 +55939,7 @@
 "ep":"",
 "ep_src":"",
 "ep_url":"https://comic.pixiv.net/works/13802",
-"last":"2026-12-23",
+"last":"2026-12-30",
 "seen":"2026-12-23",
 "site":"pixiv-comic",
 "site_name":"pixivコミック",
@@ -55947,7 +55947,7 @@
 "start":"2026-10-07",
 "tags":[],
 "title":"異世界に召喚された(偽)聖女の私は、王子様と結婚出来ないと死ぬ運命のようです",
-"ups":12,
+"ups":13,
 "url":"https://comic.pixiv.net/works/13802"
 },
 "216287":{
@@ -55956,7 +55956,7 @@
 "ep":"",
 "ep_src":"",
 "ep_url":"https://comic.pixiv.net/works/13808",
-"last":"2026-12-23",
+"last":"2026-12-30",
 "seen":"2026-12-24",
 "site":"pixiv-comic",
 "site_name":"pixivコミック",
@@ -55967,7 +55967,7 @@
 "上司と部下"
 ],
 "title":"日下部課長の恋はやわらか",
-"ups":12,
+"ups":13,
 "url":"https://comic.pixiv.net/works/13808"
 },
 "216290":{
@@ -56008,10 +56008,10 @@
 "216296":{
 "author":"著者: 岡野く仔",
 "detail":"essay-theater/a1087",
-"ep":"第11話",
+"ep":"第12話",
 "ep_src":"a",
 "ep_url":"https://www.comic-essay.com/episode/a1087/",
-"last":"2026-12-23",
+"last":"2026-12-30",
 "seen":"2026-12-28",
 "site":"essay-theater",
 "site_name":"コミックエッセイ劇場",
@@ -56019,7 +56019,7 @@
 "start":"2026-10-07",
 "tags":[],
 "title":"ようこそ和装お嬢様高校へ",
-"ups":12,
+"ups":13,
 "url":"https://www.comic-essay.com/episode/a1087/"
 },
 "216297":{
@@ -56061,10 +56061,10 @@
 "216299":{
 "author":"漫画: 吾炭ルスハス 原作: えっちゃん キャラクター原案: KRN",
 "detail":"gaugau/65013732b576222288000001",
-"ep":"第4話",
+"ep":"第5話",
 "ep_src":"s",
 "ep_url":"https://gaugau.futabanet.jp/list/work/65013732b576222288000001",
-"last":"2026-11-18",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"gaugau",
 "site_name":"がうがうモンスター",
@@ -56072,7 +56072,7 @@
 "start":"2026-10-07",
 "tags":[],
 "title":"崖っぷち令嬢はラスボスと結託する～あなたを断罪するまで、あと7日～",
-"ups":5,
+"ups":6,
 "url":"https://gaugau.futabanet.jp/list/work/65013732b576222288000001"
 },
 "216302":{
@@ -56890,8 +56890,8 @@
 "detail":"comic-walker/KC_021309_S",
 "ep":"第3話",
 "ep_src":"a",
-"ep_url":"https://comic-walker.com/detail/KC_021309_S/episodes/KC_0213090000400011_E?episodeType=latest",
-"last":"2026-12-16",
+"ep_url":"https://comic-walker.com/detail/KC_021309_S/episodes/KC_0213090000400021_E?episodeType=latest",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"comic-walker",
 "site_name":"カドコミ",
@@ -56899,7 +56899,7 @@
 "start":"2026-10-10",
 "tags":[],
 "title":"ヴェノム:リーサル・プロテクター|The Manga",
-"ups":5,
+"ups":6,
 "url":"https://comic-walker.com/detail/KC_021309_S"
 },
 "216522":{
@@ -58563,7 +58563,7 @@
 "ep":"",
 "ep_src":"",
 "ep_url":"https://comic.pixiv.net/works/13869",
-"last":"2026-12-23",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"pixiv-comic",
 "site_name":"pixivコミック",
@@ -58571,7 +58571,7 @@
 "start":"2026-10-21",
 "tags":[],
 "title":"記憶を失ったらあなたへの恋心も消えました。",
-"ups":14,
+"ups":15,
 "url":"https://comic.pixiv.net/works/13869"
 },
 "216965":{
@@ -58645,10 +58645,10 @@
 "216986":{
 "author":"水龍敬 (原作) 別館 (作画)",
 "detail":"younganimal/c6df199c6c5fb",
-"ep":"第14話",
+"ep":"第15話",
 "ep_src":"a",
-"ep_url":"https://younganimal.com/episodes/66c5a84f7e7a4",
-"last":"2026-12-23",
+"ep_url":"https://younganimal.com/episodes/710a8f8b108da",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"younganimal",
 "site_name":"ヤングアニマルWeb",
@@ -58656,7 +58656,7 @@
 "start":"2026-10-22",
 "tags":[],
 "title":"エロ装備を着せた仲間達と本当に冒険できますか?【タテヨミ】",
-"ups":12,
+"ups":13,
 "url":"https://younganimal.com/series/c6df199c6c5fb"
 },
 "216987":{
@@ -58703,7 +58703,7 @@
 "ep":"第6話",
 "ep_src":"a",
 "ep_url":"https://to-corona-ex.com/comics/274954331095286",
-"last":"2026-12-16",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"corona-ex",
 "site_name":"コロナEX",
@@ -58713,7 +58713,7 @@
 "料理・グルメ"
 ],
 "title":"居酒屋領主館@COMIC",
-"ups":4,
+"ups":5,
 "url":"https://to-corona-ex.com/comics/274954331095286"
 },
 "217005":{
@@ -61423,7 +61423,7 @@
 "ep":"",
 "ep_src":"",
 "ep_url":"https://comic.pixiv.net/works/13913",
-"last":"2026-12-23",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"pixiv-comic",
 "site_name":"pixivコミック",
@@ -61431,7 +61431,7 @@
 "start":"2026-11-04",
 "tags":[],
 "title":"永久追放された聖女、大国の王子の執愛を知る",
-"ups":8,
+"ups":9,
 "url":"https://comic.pixiv.net/works/13913"
 },
 "217582":{
@@ -61440,7 +61440,7 @@
 "ep":"",
 "ep_src":"",
 "ep_url":"https://comic.pixiv.net/works/13918",
-"last":"2026-12-23",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"pixiv-comic",
 "site_name":"pixivコミック",
@@ -61451,16 +61451,16 @@
 "令嬢"
 ],
 "title":"令嬢たちの華麗なる断罪",
-"ups":10,
+"ups":11,
 "url":"https://comic.pixiv.net/works/13918"
 },
 "217589":{
 "author":"タダダ(著者)",
 "detail":"comic-walker/KC_021448_S",
-"ep":"第5話",
+"ep":"第6話",
 "ep_src":"a",
-"ep_url":"https://comic-walker.com/detail/KC_021448_S/episodes/KC_0214480000600011_E?episodeType=latest",
-"last":"2026-12-16",
+"ep_url":"https://comic-walker.com/detail/KC_021448_S/episodes/KC_0214480000700011_E?episodeType=latest",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"comic-walker",
 "site_name":"カドコミ",
@@ -61470,7 +61470,7 @@
 "ラブコメ"
 ],
 "title":"推しより恋して押野くん!",
-"ups":4,
+"ups":5,
 "url":"https://comic-walker.com/detail/KC_021448_S"
 },
 "217590":{
@@ -61478,8 +61478,8 @@
 "detail":"comic-walker/KC_021517_S",
 "ep":"第5話",
 "ep_src":"a",
-"ep_url":"https://comic-walker.com/detail/KC_021517_S/episodes/KC_0215170000600011_E?episodeType=latest",
-"last":"2026-12-23",
+"ep_url":"https://comic-walker.com/detail/KC_021517_S/episodes/KC_0215170000600021_E?episodeType=latest",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"comic-walker",
 "site_name":"カドコミ",
@@ -61487,7 +61487,7 @@
 "start":"2026-11-04",
 "tags":[],
 "title":"恋愛不要な婚姻のはずですが、軍人公爵様に毎日甘やかされてもよろしいのでしょうか?",
-"ups":8,
+"ups":9,
 "url":"https://comic-walker.com/detail/KC_021517_S"
 },
 "217591":{
@@ -61514,10 +61514,10 @@
 "217592":{
 "author":"青目槙斗",
 "detail":"comic-days/12207421984407402963",
-"ep":"第8話",
+"ep":"第9話",
 "ep_src":"s",
-"ep_url":"https://comic-days.com/episode/12207421984407402985",
-"last":"2026-12-23",
+"ep_url":"https://comic-days.com/episode/12207421984407402988",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"comic-days",
 "site_name":"コミックDAYS",
@@ -61528,7 +61528,7 @@
 "発達障害"
 ],
 "title":"二人は世界とかみ合わない",
-"ups":8,
+"ups":9,
 "url":"https://comic-days.com/episode/12207421984407402963"
 },
 "217593":{
@@ -62736,7 +62736,7 @@
 "ep":"第4話",
 "ep_src":"a",
 "ep_url":"https://to-corona-ex.com/comics/280576969441530",
-"last":"2026-12-09",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"corona-ex",
 "site_name":"コロナEX",
@@ -62744,7 +62744,7 @@
 "start":"2026-11-11",
 "tags":[],
 "title":"赤面メイドは最強です～ご奉仕は仇討ちになります～",
-"ups":3,
+"ups":4,
 "url":"https://to-corona-ex.com/comics/280576969441530"
 },
 "217920":{
@@ -62770,7 +62770,7 @@
 "ep":"",
 "ep_src":"",
 "ep_url":"https://comic.pixiv.net/works/13954",
-"last":"2026-11-25",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"pixiv-comic",
 "site_name":"pixivコミック",
@@ -62778,7 +62778,7 @@
 "start":"2026-11-11",
 "tags":[],
 "title":"MEGAPHONE PARADE",
-"ups":3,
+"ups":4,
 "url":"https://comic.pixiv.net/works/13954"
 },
 "217925":{
@@ -64167,7 +64167,7 @@
 "ep":"第4話",
 "ep_src":"a",
 "ep_url":"https://to-corona-ex.com/comics/280578026078459",
-"last":"2026-12-16",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"corona-ex",
 "site_name":"コロナEX",
@@ -64180,7 +64180,7 @@
 "小説家になろう"
 ],
 "title":"蒼焔の魔女@COMIC",
-"ups":2,
+"ups":3,
 "url":"https://to-corona-ex.com/comics/280578026078459"
 },
 "218336":{
@@ -64207,10 +64207,10 @@
 "218338":{
 "author":"著者: オイル富",
 "detail":"essay-theater/a1096",
-"ep":"第5話",
+"ep":"第6話",
 "ep_src":"a",
 "ep_url":"https://www.comic-essay.com/episode/a1096/",
-"last":"2026-12-23",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"essay-theater",
 "site_name":"コミックエッセイ劇場",
@@ -64218,7 +64218,7 @@
 "start":"2026-11-18",
 "tags":[],
 "title":"野良猫ごんた、家猫になる2",
-"ups":6,
+"ups":7,
 "url":"https://www.comic-essay.com/episode/a1096/"
 },
 "218339":{
@@ -65396,10 +65396,10 @@
 "218780":{
 "author":"魔入蛙太助(漫画),銀翼のぞみ(原作)",
 "detail":"corona-ex/282429597122814",
-"ep":"第3話",
+"ep":"第4話",
 "ep_src":"a",
 "ep_url":"https://to-corona-ex.com/comics/282429597122814",
-"last":"2026-11-25",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"corona-ex",
 "site_name":"コロナEX",
@@ -65407,7 +65407,7 @@
 "start":"2026-11-25",
 "tags":[],
 "title":"地球で虐げられた《最強》闇魔術士は、異世界でエルフ嫁たちに愛される@COMIC",
-"ups":1,
+"ups":2,
 "url":"https://to-corona-ex.com/comics/282429597122814"
 },
 "218781":{
@@ -65472,7 +65472,7 @@
 "ep":"",
 "ep_src":"",
 "ep_url":"https://comic.pixiv.net/works/13990",
-"last":"2026-12-23",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"pixiv-comic",
 "site_name":"pixivコミック",
@@ -65480,7 +65480,7 @@
 "start":"2026-11-25",
 "tags":[],
 "title":"狐もふ〜転生したら九尾の狐だった私、巫女修行しながらのんびり生きます〜",
-"ups":9,
+"ups":10,
 "url":"https://comic.pixiv.net/works/13990"
 },
 "218787":{
@@ -67021,7 +67021,7 @@
 "ep":"",
 "ep_src":"",
 "ep_url":"https://comic.pixiv.net/works/14019",
-"last":"2026-12-23",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"pixiv-comic",
 "site_name":"pixivコミック",
@@ -67029,7 +67029,7 @@
 "start":"2026-12-02",
 "tags":[],
 "title":"第六王子付き家庭教師アンナ・フューレンの情熱",
-"ups":6,
+"ups":7,
 "url":"https://comic.pixiv.net/works/14019"
 },
 "219103":{
@@ -69118,10 +69118,10 @@
 "219764":{
 "author":"著者: 宮野シンイチ",
 "detail":"essay-theater/a1117",
-"ep":"62日目",
+"ep":"63日目",
 "ep_src":"a",
 "ep_url":"https://www.comic-essay.com/episode/a1117/",
-"last":"2026-12-23",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"essay-theater",
 "site_name":"コミックエッセイ劇場",
@@ -69129,7 +69129,7 @@
 "start":"2026-12-16",
 "tags":[],
 "title":"夜逃げ屋日記7",
-"ups":2,
+"ups":3,
 "url":"https://www.comic-essay.com/episode/a1117/"
 },
 "219766":{
@@ -69155,7 +69155,7 @@
 "ep":"",
 "ep_src":"",
 "ep_url":"https://comic.pixiv.net/works/14111",
-"last":"2026-12-23",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"pixiv-comic",
 "site_name":"pixivコミック",
@@ -69163,7 +69163,7 @@
 "start":"2026-12-16",
 "tags":[],
 "title":"酒乱令嬢のやらかし〜政略結婚前にヤケ酒、気がつくと冷酷な婚約者とドラゴンの巣の中〜",
-"ups":4,
+"ups":5,
 "url":"https://comic.pixiv.net/works/14111"
 },
 "219775":{
@@ -69764,8 +69764,8 @@
 "detail":"twi4/slime",
 "ep":"",
 "ep_src":"",
-"ep_url":"https://sai-zen-sen.jp/comics/twi4/slime/0014.html",
-"last":"2026-12-29",
+"ep_url":"https://sai-zen-sen.jp/comics/twi4/slime/0015.html",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"twi4",
 "site_name":"ツイ4",
@@ -69775,7 +69775,7 @@
 "ギャグ・コメディ"
 ],
 "title":"ギルドマスターのスライムさん",
-"ups":9,
+"ups":10,
 "url":"https://sai-zen-sen.jp/comics/twi4/slime/"
 },
 "220019":{
@@ -69984,7 +69984,7 @@
 "ep":"",
 "ep_src":"",
 "ep_url":"https://comic.pixiv.net/works/14021",
-"last":"2026-12-23",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"pixiv-comic",
 "site_name":"pixivコミック",
@@ -69992,7 +69992,7 @@
 "start":"2026-12-23",
 "tags":[],
 "title":"ドワーフの最強拳士、エルフの幼女に転生して見た目も最強になる!",
-"ups":1,
+"ups":2,
 "url":"https://comic.pixiv.net/works/14021"
 },
 "220086":{
@@ -70001,7 +70001,7 @@
 "ep":"",
 "ep_src":"",
 "ep_url":"https://comic.pixiv.net/works/14031",
-"last":"2026-12-23",
+"last":"2026-12-30",
 "seen":"2026-12-30",
 "site":"pixiv-comic",
 "site_name":"pixivコミック",
@@ -70009,7 +70009,7 @@
 "start":"2026-12-23",
 "tags":[],
 "title":"鉄鎚のロージャ ～フラレた後のファンタジー～",
-"ups":1,
+"ups":2,
 "url":"https://comic.pixiv.net/works/14031"
 },
 "220092":{
